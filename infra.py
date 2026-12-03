@@ -301,6 +301,8 @@ def shell(page, title, description, body, depth=0, active="", extra_head="", ext
 <meta property="og:image" content="{SITE_URL}/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#102C3A">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}assets/img/touch-icon.png">
 <link rel="stylesheet" href="{root}assets/brand.css">

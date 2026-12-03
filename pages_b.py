@@ -576,6 +576,53 @@ def about():
                  body)
 
 
+# ---------------------------------------------------------------- try
+
+def try_page(models):
+    opts = "".join(
+        f'<option value="{m["slug"]}"{" selected" if m["slug"] == "residential-segregation" else ""}>{esc(m["title"])} — {esc(m["sector"])}</option>'
+        for m in sorted(models, key=lambda x: (x["sector"], x["title"])))
+    body = f"""
+<section class="band band-tight"><div class="wrap">
+  <div class="row-between" style="align-items:flex-end;gap:1rem">
+    <div>
+      <span class="eyebrow">Run it now</span>
+      <h1 style="margin:.4rem 0 .3rem;font-size:clamp(1.6rem,3vw,2.1rem)">A model in your browser</h1>
+      <p class="note" style="max-width:62ch">NetLogo Web 2.15.3, served from this site — the real NetLogo engine,
+      not a video. Pick a model, press <b>Setup</b>, then <b>Go</b>. Nothing is uploaded and nothing is installed.
+      All 62 library models were run here and all 62 work; each one is also downloadable as a
+      <code>.nlogox</code> file. First visit downloads about 1.2 MB (the engine is 4.6 MB uncompressed);
+      after that your browser caches it.</p>
+    </div>
+    <label class="search" style="flex:0 1 320px"><span class="mono" style="font-size:.7rem;color:var(--muted)">MODEL</span>
+      <select id="model-pick" style="border:0;background:transparent;font:inherit;font-size:.9rem;color:var(--ink);width:100%">{opts}</select>
+    </label>
+  </div>
+</div></section>
+<section class="band" style="padding-top:0">
+  <div class="wrap" style="max-width:1400px">
+    <div class="figure" style="padding:0;overflow:hidden">
+      <div class="figure-bar"><span class="dot"></span>nlw · 2.15.3<span class="badge">browser</span></div>
+      <iframe id="nlw" title="NetLogo Web" src="../nlw/index.html?url=/library/files/residential-segregation.nlogox"
+        style="display:block;width:100%;height:min(78vh,900px);border:0;background:var(--paper)"></iframe>
+    </div>
+    <p class="note mt2">Engine: NetLogo Web 2.15.3 — the browser edition of the NetLogo engine. It supports the
+    NetLogo 6.4 language; MemoSim's desktop engine is NetLogo 7. Experiments and BehaviorSpace runs are
+    desktop-only. <a href="../library/">Back to the library →</a></p>
+  </div>
+</section>
+<script>
+  var pick = document.getElementById('model-pick'), frame = document.getElementById('nlw');
+  function load() {{ frame.src = '../nlw/index.html?url=/library/files/' + pick.value + '.nlogox'; }}
+  pick.addEventListener('change', load);
+  var wanted = new URLSearchParams(location.search).get('model');
+  if (wanted) {{ pick.value = wanted; load(); }}
+</script>"""
+    return shell("try/index.html", "Run a model in your browser — MemoSim",
+                 "NetLogo Web 2.15.3 running MemoSim library models in the page: pick a model, press Setup, then Go.",
+                 body, depth=1, active="library")
+
+
 # ---------------------------------------------------------------- 404
 
 def notfound():

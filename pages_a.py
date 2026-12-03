@@ -162,7 +162,8 @@ def home():
       <p class="lede">Health, environment, social science and economics. Every model states its question, its
       mechanism, its controls and its limits. We also name the four fields where the library has no models yet,
       rather than padding it.</p>
-      <p class="mt2"><a class="btn btn-ghost" href="library/">Browse the library</a></p>
+      <p class="mt2"><a class="btn btn-ghost" href="library/">Browse the library</a>
+      <a class="btn btn-ghost" href="try/">Run one in your browser</a></p>
     </div>
     <div class="big-numbers">
       <div><b>20</b><span>Health</span></div>
@@ -348,6 +349,9 @@ def library_index():
   </div>
   <div class="model-grid" data-library>{''.join(cards)}</div>
   <div class="empty hide" data-empty>No model matches that search.</div>
+  <p class="note mt2"><a class="btn btn-primary btn-sm" href="../try/">Run a model in your browser</a>
+  &nbsp;<span class="note">All 62 run in NetLogo Web, served from this site — no install, nothing uploaded.
+  Press <b>Setup</b>, then <b>Go</b>.</span></p>
   <p class="note mt3">Every file here is the .nlogox format: open it in MemoSim, or in stock NetLogo after
   restamping the version attribute. 0 of {MODEL_COUNT} define a saved experiment; to repeat a run, use a
   <a href="../memos/">Memo</a>, where the experiment, the repetitions and the raw CSV are published together.</p>
@@ -385,9 +389,10 @@ def model_page(m):
   <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">{esc(m['title'])}</h1>
   <p class="lede">{esc(m['question'])}</p>
   <div class="row mt2">
-    <a class="btn btn-primary" href="files/{m['slug']}.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-primary" href="../try/?model={m['slug']}">Run in your browser</a>
+    <a class="btn btn-ghost" href="files/{m['slug']}.nlogox" download>Download .nlogox</a>
     <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
-    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+    <span class="label">verified in NetLogo Web · or open in MemoSim</span>
   </div>
   {warn}
   <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">

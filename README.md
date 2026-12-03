@@ -31,6 +31,13 @@ No dependencies beyond the Python standard library.
 | `tools/run_experiments.py` | reruns the three Memo sweeps headless, writes `data/runs/` |
 | `assets/` | stylesheet, scripts, self-hosted IBM Plex, manual PDF, marks |
 
+## Running models in the browser
+
+`nlw/index.html` is NetLogo Web 2.15.3 (one self-contained file, redistributed under its own licence — see
+`nlw/NOTICE.txt`). `/try/` wraps it in a picker; every model page links into it. The compatibility check
+lives in `data/nlw-compat.json`: all 62 models were loaded, set up and run on 3 December 2026, ticks
+advancing in every case. Experiments and sweeps remain desktop-only.
+
 ## Hosting
 
 The records to paste into Cloudflare, and the registrar step, are in [`dns/README.md`](./dns/README.md).

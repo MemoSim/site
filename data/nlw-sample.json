@@ -1,0 +1,46 @@
+{
+ "opinion-polarization": {
+  "ready": true,
+  "ticks": 0
+ },
+ "residential-segregation": {
+  "ready": true,
+  "ticks": 0
+ },
+ "rumor-and-misinformation-diffusion": {
+  "ready": true,
+  "ticks": 0
+ },
+ "consumer-choice-and-adoption": {
+  "ready": true,
+  "ticks": 0
+ },
+ "price-formation-and-market-dynamics": {
+  "ready": true,
+  "ticks": 0
+ },
+ "aging-caregiving-and-long-term-care": {
+  "ready": true,
+  "ticks": 0
+ },
+ "antimicrobial-resistance": {
+  "ready": true,
+  "ticks": 0
+ },
+ "biodiversity-loss-and-ecosystem-resilience": {
+  "ready": true,
+  "ticks": 0
+ },
+ "carbon-sequestration-and-land-management": {
+  "ready": true,
+  "ticks": 0
+ },
+ "collective-action-and-protest": {
+  "ready": true,
+  "ticks": 0
+ },
+ "community-resilience-after-disasters": {
+  "ready": true,
+  "ticks": 0
+ }
+}

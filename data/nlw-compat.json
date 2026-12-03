@@ -1,0 +1,374 @@
+{
+ "consumer-choice-and-adoption": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "price-formation-and-market-dynamics": {
+  "loaded": true,
+  "ticks": 67,
+  "setup": true,
+  "go": true
+ },
+ "aging-caregiving-and-long-term-care": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "antimicrobial-resistance": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "chronic-disease-prevention-and-management": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "clinical-workforce-distribution": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "emergency-department-congestion": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "health-impacts-of-pollution-and-heat": {
+  "loaded": true,
+  "ticks": 64,
+  "setup": true,
+  "go": true
+ },
+ "health-misinformation-and-trust": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "healthcare-access-and-geographic-inequality": {
+  "loaded": true,
+  "ticks": 68,
+  "setup": true,
+  "go": true
+ },
+ "hospital-acquired-infection": {
+  "loaded": true,
+  "ticks": 67,
+  "setup": true,
+  "go": true
+ },
+ "hospital-bed-and-staff-allocation": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "infectious-disease-transmission": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "medication-adherence": {
+  "loaded": true,
+  "ticks": 67,
+  "setup": true,
+  "go": true
+ },
+ "mental-health-service-access": {
+  "loaded": true,
+  "ticks": 67,
+  "setup": true,
+  "go": true
+ },
+ "microbial-or-cellular-population-interactions": {
+  "loaded": true,
+  "ticks": 67,
+  "setup": true,
+  "go": true
+ },
+ "non-pharmaceutical-interventions-and-behavior": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "organ-transplantation-and-allocation-policy": {
+  "loaded": true,
+  "ticks": 68,
+  "setup": true,
+  "go": true
+ },
+ "outbreak-detection-and-contact-tracing": {
+  "loaded": true,
+  "ticks": 67,
+  "setup": true,
+  "go": true
+ },
+ "patient-movement-through-healthcare-systems": {
+  "loaded": true,
+  "ticks": 68,
+  "setup": true,
+  "go": true
+ },
+ "smoking-diet-and-physical-activity-behavior": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "vaccination-uptake-and-hesitancy": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "biodiversity-loss-and-ecosystem-resilience": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "carbon-sequestration-and-land-management": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "climate-driven-species-migration": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "coastal-erosion-and-managed-retreat": {
+  "loaded": true,
+  "ticks": 67,
+  "setup": true,
+  "go": true
+ },
+ "drought-response-and-agricultural-adaptation": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "farmer-adaptation-to-climate-variability": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "fisheries-and-shared-resource-management": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "forest-growth-fires-and-regeneration": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "grazing-pressure-and-rangeland-degradation": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "groundwater-extraction-and-depletion": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "habitat-fragmentation-and-wildlife-corridors": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "human-wildlife-conflict": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "invasive-species-spread": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "land-use-and-land-cover-change": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "pollinator-networks-and-crop-yield": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "predator-prey-dynamics": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "renewable-resource-harvesting": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "species-competition-and-coexistence": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "water-allocation-among-users-and-ecosystems": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "watershed-pollution-and-nutrient-runoff": {
+  "loaded": true,
+  "ticks": 67,
+  "setup": true,
+  "go": true
+ },
+ "collective-action-and-protest": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "community-resilience-after-disasters": {
+  "loaded": true,
+  "ticks": 64,
+  "setup": true,
+  "go": true
+ },
+ "cooperation-and-social-dilemmas": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "crime-patterns-and-community-response": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "cultural-transmission-and-language-change": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "homelessness-and-housing-instability": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "household-formation-and-fertility": {
+  "loaded": true,
+  "ticks": 67,
+  "setup": true,
+  "go": true
+ },
+ "inequality-and-social-mobility": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "integration-of-newcomers-and-refugees": {
+  "loaded": true,
+  "ticks": 67,
+  "setup": true,
+  "go": true
+ },
+ "migration-and-displacement": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "opinion-polarization": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "peer-influence-and-adolescent-behavior": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "radicalization-and-recruitment": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "residential-segregation": {
+  "loaded": true,
+  "ticks": 82,
+  "setup": true,
+  "go": true
+ },
+ "rumor-and-misinformation-diffusion": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "school-choice-and-educational-segregation": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "social-network-formation-and-change": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ },
+ "social-norms-and-norm-change": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "trust-formation-and-institutional-legitimacy": {
+  "loaded": true,
+  "ticks": 66,
+  "setup": true,
+  "go": true
+ },
+ "workplace-networks-and-collaboration": {
+  "loaded": true,
+  "ticks": 65,
+  "setup": true,
+  "go": true
+ }
+}

@@ -50,6 +50,19 @@ def copy_assets():
     (dst / "img").mkdir(parents=True, exist_ok=True)
 
 
+def publish_nlw():
+    """NetLogo Web is a single self-contained HTML file; copy it in so models run in the browser."""
+    src = SITE / "nlw"
+    if not src.exists():
+        return
+    dst = BUILD / "nlw"
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in sorted(src.iterdir()):
+        if f.is_file():
+            shutil.copy2(f, dst / f.name)
+    print(f"  nlw  build/nlw/index.html · {(dst / 'index.html').stat().st_size / 1e6:.1f} MB")
+
+
 def publish_data():
     out = BUILD / "data"
     out.mkdir(parents=True, exist_ok=True)
@@ -250,6 +263,7 @@ def main():
     emit("memos/01-segregation.html", pages_a.memo01())
     emit("memos/02-polarization.html", pages_a.memo02())
     emit("memos/03-rumor-debunk.html", pages_a.memo03())
+    emit("try/index.html", pages_b.try_page(MODELS))
     emit("docs.html", pages_b.docs())
     emit("research.html", pages_b.research())
     emit("keys.html", pages_b.keys())
@@ -262,6 +276,7 @@ def main():
     seed_models()
     copy_assets()
     publish_data()
+    publish_nlw()
     print("packaging Memo files…")
     package_memos()
     write_all()
