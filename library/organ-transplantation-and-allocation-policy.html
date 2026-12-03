@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Organ transplantation and allocation policy — MemoSim library</title>
+<meta name="description" content="This is an illustrative, uncalibrated agent-based model of organ transplantation and allocation policy.">
+<link rel="canonical" href="https://memosim.com/library/organ-transplantation-and-allocation-policy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Organ transplantation and allocation policy — MemoSim library">
+<meta property="og:description" content="This is an illustrative, uncalibrated agent-based model of organ transplantation and allocation policy.">
+<meta property="og:url" content="https://memosim.com/library/organ-transplantation-and-allocation-policy.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../library/">Library</a><span>/</span><span>Health and life sciences</span></p>
+  <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">Organ transplantation and allocation policy</h1>
+  <p class="lede">This is an illustrative, uncalibrated agent-based model of organ transplantation and allocation policy.</p>
+  <div class="row mt2">
+    <a class="btn btn-primary" href="files/organ-transplantation-and-allocation-policy.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
+    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+  </div>
+  <div class="callout warn"><b>Read the assumptions first.</b> The model itself says it is illustrative and uncalibrated. Treat its output as a demonstration of a mechanism, not an estimate of a real system.</div>
+  <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">
+    <div class="article"><h3>Overview</h3>
+<p>This is an <strong>illustrative, uncalibrated</strong> agent-based model of organ transplantation and allocation policy. It simulates a bounded population of patients waiting for organ transplants and a limited supply of donor organs. The model explores how different allocation policies (severity-based, waiting-time-based, or random) affect patient outcomes.</p>
+<h3>Mechanism</h3>
+<ul>
+<li><strong>Patients</strong> (red) appear on the world with a random age and severity (0–100). Their severity worsens over time, increasing their risk of death.</li>
+<li><strong>Donors</strong> (yellow) appear on patches with high donor-pool values. Each donor can match with one eligible patient.</li>
+<li><strong>Allocation policy</strong> determines which patient receives a donor organ:</li>
+<p>- <strong>Severity</strong>: the sickest patient (highest severity) gets the organ. - <strong>Waiting time</strong>: the longest-waiting patient gets the organ. - <strong>Random</strong>: a random eligible patient gets the organ.</p>
+<li>After a transplant, the patient turns green and their severity resets to 10.</li>
+<li>Patients who die turn black.</li>
+<li>New patients arrive at a rate controlled by the <code>arrival-rate</code> slider.</li>
+</ul>
+<h3>Controls</h3>
+<p>| Widget | Description | |--------|-------------| | <strong>initial-patients</strong> | Number of patients at setup (10–100) | | <strong>initial-donors</strong> | Number of donors at setup (0–20) | | <strong>donor-rate</strong> | Probability per tick that a patch's donor-pool increases (0–100%) | | <strong>arrival-rate</strong> | Probability per tick that a new patient arrives (0–100%) | | <strong>allocation-policy</strong> | Which policy to use: Severity, Waiting time, or Random |</p>
+<h3>Monitors</h3>
+<ul>
+<li><strong>Alive patients</strong>: number of patients still waiting for a transplant.</li>
+<li><strong>Transplanted</strong>: cumulative number of patients who received a transplant.</li>
+<li><strong>Deaths</strong>: cumulative number of patients who died.</li>
+<li><strong>Total transplants</strong>: cumulative number of transplants performed.</li>
+</ul>
+<h3>Plot</h3>
+<p>The plot shows the number of alive waiting patients, transplanted patients, and deaths over time.</p>
+<h3>Assumptions and Limitations</h3>
+<ul>
+<li>This is a <strong>simplified, illustrative</strong> model. It is <strong>not calibrated</strong> to real-world data.</li>
+<li>Organ supply is modeled as a patch-level "donor-pool" that fluctuates randomly.</li>
+<li>Patient severity worsens linearly over time with a small random component.</li>
+<li>Death risk is a simple function of severity and waiting time.</li>
+<li>There is no modeling of organ compatibility, surgical risk, or post-transplant survival.</li>
+<li>The world is small (32×32 patches) and the population is bounded.</li>
+<li>The model is intended for <strong>educational purposes</strong> to illustrate how allocation policy affects outcomes. It should not be used for policy decisions or clinical guidance.</li>
+</ul>
+<h3>Units</h3>
+<ul>
+<li>Time is measured in <strong>ticks</strong>.</li>
+<li>Severity is on a scale of <strong>0–100</strong>.</li>
+<li>Donor-pool is on a scale of <strong>0–100</strong>.</li>
+<li>Rates are expressed as <strong>percentages</strong> (0–100%).</li>
+</ul></div>
+    <div style="display:grid;gap:1rem;align-content:start"><dl class="kv "><div><dt>Field</dt><dd>Health and life sciences</dd></div><div><dt>Model file</dt><dd><code>Organ-transplantation-and-allocation-policy-13eb4c18ba41.nlogox</code> · 43 KB</dd></div><div><dt>Controls</dt><dd><code>initial-patients</code>, <code>initial-donors</code>, <code>donor-rate</code>, <code>arrival-rate</code></dd></div><div><dt>Reporters</dt><dd>none recorded</dd></div><div><dt>Procedures</dt><dd><code>setup</code>, <code>go</code>, <code>recolor</code></dd></div><div><dt>Experiment</dt><dd>none pinned in this file</dd></div><div><dt>Documentation</dt><dd>6/7 · 398 words in the Info tab</dd></div></dl></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

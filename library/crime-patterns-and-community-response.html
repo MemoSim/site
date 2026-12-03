@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Crime patterns and community response — MemoSim library</title>
+<meta name="description" content="A small city grid where crime behaves like a contagion: criminal activity on a block spreads to neighboring blocks, decays slowly on its own, and is suppressed by police patrols th">
+<link rel="canonical" href="https://memosim.com/library/crime-patterns-and-community-response.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Crime patterns and community response — MemoSim library">
+<meta property="og:description" content="A small city grid where crime behaves like a contagion: criminal activity on a block spreads to neighboring blocks, decays slowly on its own, and is suppressed by police patrols th">
+<meta property="og:url" content="https://memosim.com/library/crime-patterns-and-community-response.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../library/">Library</a><span>/</span><span>Social sciences</span></p>
+  <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">Crime patterns and community response</h1>
+  <p class="lede">A small city grid where crime behaves like a contagion: criminal activity on a block spreads to neighboring blocks, decays slowly on its own, and is suppressed by police patrols that move toward the most criminal nearby block.</p>
+  <div class="row mt2">
+    <a class="btn btn-primary" href="files/crime-patterns-and-community-response.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
+    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+  </div>
+  <div class="callout warn"><b>Read the assumptions first.</b> The model itself says it is illustrative and uncalibrated. Treat its output as a demonstration of a mechanism, not an estimate of a real system.</div>
+  <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">
+    <div class="article"><p><strong>Category:</strong> Social Sciences <strong>Status:</strong> Illustrative and uncalibrated. This is a teaching simulation, not a scientifically validated model of real crime.</p>
+<h3>What it shows</h3>
+<p>A small city grid where crime behaves like a contagion: criminal activity on a block spreads to neighboring blocks, decays slowly on its own, and is suppressed by police patrols that move toward the most criminal nearby block. The model is meant to show how the <em>number</em> and <em>effectiveness</em> of patrols interact with the <em>rate</em> at which crime spreads, producing patterns such as hotspots, containment, or city-wide spread.</p>
+<h3>How it works</h3>
+<ul>
+<li><strong>Patches</strong> are city blocks. Each has a <code>crime</code> value from 0 (safe) to 1 (fully criminal).</li>
+<li><strong>Patrols</strong> (blue turtles) each tick face the most criminal neighboring block, move one step toward it, and reduce the crime on the block they occupy by <code>suppression</code>.</li>
+<li><strong>Spread:</strong> every criminal block adds <code>spread-rate × its crime</code> to each neighbor (capped at 1).</li>
+<li><strong>Decay:</strong> every criminal block loses <code>decay-rate</code> per tick (floored at 0).</li>
+<li>Setup seeds 3 small hotspots and places <code>initial-patrols</code> patrols at random.</li>
+</ul>
+<h3>Controls</h3>
+<ul>
+<li><strong>initial-patrols</strong> (0–40): number of patrol units.</li>
+<li><strong>spread-rate</strong> (0–0.5): how fast crime spreads to neighbors per tick.</li>
+<li><strong>suppression</strong> (0–1): how much crime a patrol removes per tick.</li>
+<li><strong>decay-rate</strong> (0–0.2): natural decay of crime per tick.</li>
+</ul>
+<h3>Monitors and plot</h3>
+<ul>
+<li><strong>Total crime:</strong> sum of crime over all blocks.</li>
+<li><strong>Criminal blocks:</strong> count of blocks with crime above 0.1.</li>
+<li><strong>Crime over time:</strong> both quantities plotted per tick.</li>
+</ul>
+<h3>Assumptions and limitations</h3>
+<ul>
+<li>Crime is a single continuous quantity; no distinction between crime types, severity, or repeat offenders.</li>
+<li>Patrols are identical, always effective, and move one block per tick; no response time, budget, or shift changes.</li>
+<li>Spread is purely spatial and symmetric; no social, economic, or demographic drivers.</li>
+<li>The world is small (41×41 blocks) and the population bounded (≤40 patrols), so results are qualitative.</li>
+<li>Parameters are arbitrary and not fitted to any real city. Treat outputs as illustrative only.</li>
+</ul></div>
+    <div style="display:grid;gap:1rem;align-content:start"><dl class="kv "><div><dt>Field</dt><dd>Social sciences</dd></div><div><dt>Model file</dt><dd><code>Crime-patterns-and-community-response-20bf160cb435.nlogox</code> · 39 KB</dd></div><div><dt>Controls</dt><dd><code>initial-patrols</code>, <code>spread-rate</code>, <code>suppression</code>, <code>decay-rate</code></dd></div><div><dt>Reporters</dt><dd>none recorded</dd></div><div><dt>Procedures</dt><dd><code>setup</code>, <code>go</code></dd></div><div><dt>Experiment</dt><dd>none pinned in this file</dd></div><div><dt>Documentation</dt><dd>4/7 · 330 words in the Info tab</dd></div></dl></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

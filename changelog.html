@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Changelog — MemoSim</title>
+<meta name="description" content="MemoSim release history: 1.1.4 (plan gate, work log, pinned experiments, honest failures) and 1.0.4.">
+<link rel="canonical" href="https://memosim.com/changelog.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Changelog — MemoSim">
+<meta property="og:description" content="MemoSim release history: 1.1.4 (plan gate, work log, pinned experiments, honest failures) and 1.0.4.">
+<meta property="og:url" content="https://memosim.com/changelog.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/touch-icon.png">
+<link rel="stylesheet" href="assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="library/">Library</a><a href="memos/">Memos</a><a href="docs.html">Docs</a><a href="research.html">Research</a><a href="work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <span class="eyebrow">Changelog</span>
+  <h1 style="margin:.5rem 0 .9rem;font-size:clamp(2rem,4vw,2.75rem)">Release history</h1>
+  <p class="lede">Every release has a tag, a source archive and a checksum. This page summarises; the release
+  notes are authoritative.</p>
+  <div class="article mt3" style="max-width:820px">
+    <div class="row-between" style="border-top:2px solid var(--ink);padding-top:.8rem">
+      <h2 style="margin:0">1.1.4 <span class="tag t-keep">current</span></h2>
+      <span class="label">22 November 2026</span>
+    </div>
+    <p>The conversation between the user and the model is the subject of this release: agree first, show the
+    work, and report failures honestly.</p>
+    <h3>Plan first</h3>
+    <ul>
+      <li><code>propose_plan</code> restates the request and describes how the model addresses it — agents,
+      environment, rules, measured outputs, levers, assumptions and what will change.</li>
+      <li>Nothing is written until <b>Approve &amp; build</b>; <b>Change something</b> re-plans.</li>
+      <li>Policy per workspace: auto, always, off. Writing tools refuse to run while the gate is closed.</li>
+    </ul>
+    <h3>One work log per turn</h3>
+    <ul>
+      <li>Every tool call, notice, duration and diff in one collapsible block, with a live phase, action count,
+      thinking tokens and elapsed time.</li>
+      <li>Failures open with the error text.</li>
+    </ul>
+    <h3>The approved model cannot drift</h3>
+    <ul>
+      <li><code>define_experiment</code> pins the model; edits are refused until the run ends or you unlock.</li>
+      <li><code>run_experiment</code> refuses if the model changed after the experiment was defined, and
+      estimates the number of runs before starting.</li>
+    </ul>
+    <h3>Honest failures, reasoning models, versions</h3>
+    <ul>
+      <li>Classified provider failures, each with its own handling; stalled streams retried as timeouts;
+      connection diagnostics in the header.</li>
+      <li><code>reasoning_content</code> streams parsed and shown; output budget up to 128k with automatic
+      step-down; reasoning asked to stay short.</li>
+      <li>Every change stored as a version, restorable from <b>Model history</b>; <b>Finish step</b> stops
+      gracefully.</li>
+      <li>193 unit tests cover the loop, tools, plan gate, experiment pin, truncation, streaming and errors.</li>
+    </ul>
+    <p class="note">Known limitations: no code signing or notarisation; the Windows installer is built by GitHub
+    Actions; reasoning control depends on the provider; the web edition has no experiments.</p>
+    <p><a href="https://github.com/MemoSim/app/releases/tag/v1.1.4">Release notes for 1.1.4 →</a></p>
+
+    <div class="row-between mt4" style="border-top:1px solid var(--line);padding-top:.8rem">
+      <h2 style="margin:0">1.0.4</h2><span class="label">20 November 2026</span>
+    </div>
+    <p>The first release with the assistant, the live dashboard and the System Dynamics modeler in one
+    application.</p>
+    <ul>
+      <li>Concurrent simulation, controls and live analytics: the view keeps running while you edit and while the
+      assistant works.</li>
+      <li>Responsive control grid; widget coordinates preserved between sessions.</li>
+      <li>Collapsible chat dock that keeps history, draft and running simulation.</li>
+      <li>Info tab → export to Word; new offline help set (manual, printable PDF, dictionary, licences).</li>
+      <li>Windows build published separately; both installers bundle their runtime.</li>
+    </ul>
+    <p><a href="https://github.com/MemoSim/app/releases/tag/v1.0.4">Release notes for 1.0.4 →</a></p>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="download.html">Download 1.1.4</a></li>
+          <li><a href="library/">Library</a></li>
+          <li><a href="memos/">Memos</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="research.html">Reproducibility and citation</a></li>
+          <li><a href="keys.html">Keys, cost and privacy</a></li>
+          <li><a href="netlogo.html">NetLogo and credits</a></li>
+          <li><a href="netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+
+</body>
+</html>

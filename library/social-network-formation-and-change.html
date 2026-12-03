@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Social network formation and change — MemoSim library</title>
+<meta name="description" content="Each tick, four things happen.">
+<link rel="canonical" href="https://memosim.com/library/social-network-formation-and-change.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Social network formation and change — MemoSim library">
+<meta property="og:description" content="Each tick, four things happen.">
+<meta property="og:url" content="https://memosim.com/library/social-network-formation-and-change.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../library/">Library</a><span>/</span><span>Social sciences</span></p>
+  <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">Social network formation and change</h1>
+  <p class="lede">Each tick, four things happen.</p>
+  <div class="row mt2">
+    <a class="btn btn-primary" href="files/social-network-formation-and-change.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
+    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+  </div>
+  <div class="callout warn"><b>Read the assumptions first.</b> The model itself says it is illustrative and uncalibrated. Treat its output as a demonstration of a mechanism, not an estimate of a real system.</div>
+  <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">
+    <div class="article"><p><strong>Category:</strong> Social Sciences <strong>Status:</strong> Illustrative and uncalibrated. This is a teaching model, not a scientifically validated result.</p>
+<h3>What it shows</h3>
+<p>A small, bounded social network in which people (turtles) form friendships (links) with people they meet, friendships can fade over time, and people can leave the network (retire or move away). The model demonstrates how a network grows, changes, and eventually reaches a steady state.</p>
+<h3>Mechanism</h3>
+<p>Each tick, four things happen:</p>
+<p>1. <strong>Meeting / formation.</strong> Every person looks at the people on their neighbouring patches. If there is at least one nearby person who is not already a friend, they form a new friendship with one of them (chosen at random). 2. <strong>Fading / dissolution.</strong> Every existing friendship has a small chance (set by the <em>break-rate</em> slider) of breaking. 3. <strong>Leaving.</strong> Every person has a small chance (set by the <em>leave-rate</em> slider) of leaving the network permanently. 4. <strong>Drift.</strong> People turn a little and move a short step, so new meetings keep happening.</p>
+<p>Because the population is bounded (people can only leave, never be created after setup) and the world is small, the network eventually settles into a low-activity steady state.</p>
+<h3>Controls</h3>
+<ul>
+<li><strong>Setup</strong> – clears the world and creates the initial people.</li>
+<li><strong>Go</strong> – runs the model one tick at a time (forever button).</li>
+<li><strong>initial-people</strong> – number of people created at setup (10–80, default 40).</li>
+<li><strong>break-rate</strong> – percentage chance per tick that a friendship breaks (0–20%, default 2%).</li>
+<li><strong>leave-rate</strong> – percentage chance per tick that a person leaves (0–10%, default 0.5%).</li>
+</ul>
+<h3>Monitors and plot</h3>
+<ul>
+<li><strong>People</strong> – current number of people in the network.</li>
+<li><strong>Friendships (links)</strong> – current number of friendships.</li>
+<li><strong>Avg. connections per person</strong> – average degree of the network.</li>
+<li><strong>Network size over time</strong> – plot of people (blue) and friendships (red) over time.</li>
+</ul>
+<h3>Units</h3>
+<ul>
+<li>Time is measured in ticks.</li>
+<li>Rates are percentages per tick.</li>
+<li>Positions are in patch units on a 41×41 toroidal world.</li>
+</ul>
+<h3>Assumptions and limitations</h3>
+<ul>
+<li>People are identical; there are no attributes, preferences, or homophily.</li>
+<li>Friendships are undirected and unweighted.</li>
+<li>Meetings depend only on spatial proximity, not on social similarity.</li>
+<li>The world is small and toroidal (edges wrap around).</li>
+<li>The population is bounded: people only leave, never re-enter.</li>
+<li>Parameters are chosen for a sensible demo, not fitted to any real data.</li>
+<li>Results are illustrative only and should not be interpreted as empirical findings.</li>
+</ul></div>
+    <div style="display:grid;gap:1rem;align-content:start"><dl class="kv "><div><dt>Field</dt><dd>Social sciences</dd></div><div><dt>Model file</dt><dd><code>Social-network-formation-and-change-bf0da336cb12.nlogox</code> · 40 KB</dd></div><div><dt>Controls</dt><dd><code>initial-people</code>, <code>break-rate</code>, <code>leave-rate</code></dd></div><div><dt>Reporters</dt><dd><code>is-friend?</code></dd></div><div><dt>Procedures</dt><dd><code>setup</code>, <code>go</code>, <code>is-friend?</code></dd></div><div><dt>Experiment</dt><dd>none pinned in this file</dd></div><div><dt>Documentation</dt><dd>5/7 · 387 words in the Info tab</dd></div></dl></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

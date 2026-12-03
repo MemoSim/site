@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Human wildlife conflict — MemoSim library</title>
+<meta name="description" content="Elephants (brown) roam the left half of the world.">
+<link rel="canonical" href="https://memosim.com/library/human-wildlife-conflict.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Human wildlife conflict — MemoSim library">
+<meta property="og:description" content="Elephants (brown) roam the left half of the world.">
+<meta property="og:url" content="https://memosim.com/library/human-wildlife-conflict.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../library/">Library</a><span>/</span><span>Natural and environmental sciences</span></p>
+  <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">Human wildlife conflict</h1>
+  <p class="lede">Elephants (brown) roam the left half of the world.</p>
+  <div class="row mt2">
+    <a class="btn btn-primary" href="files/human-wildlife-conflict.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
+    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+  </div>
+  <div class="callout warn"><b>Read the assumptions first.</b> The model itself says it is illustrative and uncalibrated. Treat its output as a demonstration of a mechanism, not an estimate of a real system.</div>
+  <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">
+    <div class="article"><p>This is an <strong>illustrative, uncalibrated</strong> NetLogo Web model that demonstrates a simple human–wildlife conflict between elephants and farmers. It is <strong>not</strong> a scientifically validated result.</p>
+<h3>Mechanism</h3>
+<ul>
+<li><strong>Elephants</strong> (brown) roam the left half of the world. They move randomly, with a chance to head toward the nearest crop patch. When they land on a crop patch, they eat it (crop is removed, elephant gains energy).</li>
+<li><strong>Farmers</strong> (yellow) live on the right half. If an elephant comes within one patch of a farmer, the farmer becomes "protected" (turns orange) and the elephant is repelled.</li>
+<li><strong>Crops</strong> (green patches on the right) regrow each tick with a probability set by the <code>crop-regrow</code> slider.</li>
+<li>Elephants die if their energy drops below zero. They reproduce if their energy is high enough and the population is below <code>max-elephants</code>.</li>
+</ul>
+<h3>Controls</h3>
+<p>| Widget | Meaning | Units | |---|---|---| | <code>initial-farmers</code> | Number of farmers at setup | count | | <code>initial-elephants</code> | Number of elephants at setup | count | | <code>elephant-aggression</code> | Probability (per tick) that an elephant heads toward a crop | % | | <code>crop-regrow</code> | Probability (per tick) that a lost crop patch regrows | % |</p>
+<h3>Monitors and Plots</h3>
+<ul>
+<li><strong>Elephants / Farmers</strong>: current population counts.</li>
+<li><strong>Crops lost / Crops regrown</strong>: cumulative totals.</li>
+<li><strong>Plot</strong>: tracks elephant population and cumulative crop damage over time.</li>
+</ul>
+<h3>Assumptions and Limitations</h3>
+<ul>
+<li>The world is a simple 32×32 grid with a fixed crop zone (right half) and a wild zone (left half).</li>
+<li>Elephants have a single energy variable; no age, sex, or social structure.</li>
+<li>Farmers do not move; they only react to nearby elephants.</li>
+<li>Crop regrowth is uniform and stochastic.</li>
+<li>No migration, no predation, no land-use change.</li>
+<li>All parameters are arbitrary and chosen for a stable, bounded simulation.</li>
+<li>The model is <strong>illustrative only</strong> and should not be used for policy or management decisions.</li>
+</ul></div>
+    <div style="display:grid;gap:1rem;align-content:start"><dl class="kv "><div><dt>Field</dt><dd>Natural and environmental sciences</dd></div><div><dt>Model file</dt><dd><code>Human-wildlife-conflict-4d0c900be8ed.nlogox</code> · 40 KB</dd></div><div><dt>Controls</dt><dd><code>initial-farmers</code>, <code>initial-elephants</code>, <code>elephant-aggression</code>, <code>crop-regrow</code></dd></div><div><dt>Reporters</dt><dd>none recorded</dd></div><div><dt>Procedures</dt><dd><code>setup</code>, <code>go</code>, <code>move-elephant</code></dd></div><div><dt>Experiment</dt><dd>none pinned in this file</dd></div><div><dt>Documentation</dt><dd>5/7 · 287 words in the Info tab</dd></div></dl></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

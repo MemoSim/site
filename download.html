@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Download MemoSim 1.1.4 (macOS and Windows)</title>
+<meta name="description" content="MemoSim 1.1.4: self-contained installers for macOS 11+ (Apple silicon) and Windows 10/11 x64, with SHA-256 checksums and an honest note about the unsigned installers.">
+<link rel="canonical" href="https://memosim.com/download.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Download MemoSim 1.1.4 (macOS and Windows)">
+<meta property="og:description" content="MemoSim 1.1.4: self-contained installers for macOS 11+ (Apple silicon) and Windows 10/11 x64, with SHA-256 checksums and an honest note about the unsigned installers.">
+<meta property="og:url" content="https://memosim.com/download.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/touch-icon.png">
+<link rel="stylesheet" href="assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="library/">Library</a><a href="memos/">Memos</a><a href="docs.html">Docs</a><a href="research.html">Research</a><a href="work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <span class="eyebrow">Download</span>
+  <h1 style="margin:.5rem 0 1rem;font-size:clamp(2rem,4vw,2.75rem)">MemoSim 1.1.4</h1>
+  <p class="lede">Released 22 November 2026. macOS 11+ on Apple silicon, and Windows 10/11 x64. Both installers are
+  self-contained and keep projects, settings and API keys under your user profile, so upgrading keeps every
+  existing project.</p>
+  <div class="grid g2 mt3"><div class="card">
+  <span class="kicker">macOS 11+ · Apple silicon</span>
+  <h3 style="font-size:1.125rem">MemoSim-1.1.4-macOS.dmg</h3>
+  <p>368.8 MB · self-contained: the runtime and the model engine ship inside.</p>
+  <p class="mono" style="font-size:.72rem;word-break:break-all;color:var(--muted)">sha256 0cbb8dd375b40cad062d2d864376c6f422f6ad00931f3441e178560bfe49750a</p>
+  <p class="mt1"><a class="btn btn-primary btn-sm" href="https://github.com/MemoSim/app/releases/download/v1.1.4/MemoSim-1.1.4-macOS.dmg" data-dl="mac">Download macOS</a></p>
+</div><div class="card">
+  <span class="kicker">Windows 10/11 · x64</span>
+  <h3 style="font-size:1.125rem">MemoSim-1.1.4.exe</h3>
+  <p>363.6 MB · self-contained: the runtime and the model engine ship inside.</p>
+  <p class="mono" style="font-size:.72rem;word-break:break-all;color:var(--muted)">sha256 0a580bea03550800f0db0bbfd8722361359c757595a5e238e55277ed85344481</p>
+  <p class="mt1"><a class="btn btn-primary btn-sm" href="https://github.com/MemoSim/app/releases/download/v1.1.4/MemoSim-1.1.4.exe" data-dl="win">Download Windows</a></p>
+</div></div>
+  <p class="note mt2">Also available: <a href="https://github.com/MemoSim/app/releases/download/v1.1.4/MemoSim-1.1.4-source.tar.gz">corresponding
+  source</a> (64.3 MB, sha256 66ff773d6a110fd874d8a19bf1e6e2159c0ddebc93b5f194e71979654d0843a0), <a href="https://github.com/MemoSim/app/releases">all releases and checksums</a>,
+  and the <a href="https://github.com/MemoSim/app/releases/download/v1.1.4/SHA256SUMS.txt">SHA256SUMS.txt</a> file.</p>
+</div></section>
+
+<div id="warnings" class="band band-surface"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">Before you install</span><h2>Neither installer is signed yet</h2><p class="lede">This is the first click most people abandon. Read the two paragraphs below and the warning will not surprise you.</p></div>
+  <div class="grid g2">
+    <div class="card"><span class="kicker">macOS</span><h3>Ad-hoc signed, not notarised</h3>
+      <p>Open the DMG, drag <code>MemoSim.app</code> to Applications, then <b>right-click → Open</b> the first
+      time. Double-clicking the first time shows "cannot verify the developer"; after that first Open, macOS
+      remembers the decision.</p>
+      <p>If the quarantine flag still blocks the app: <code>xattr -dr com.apple.quarantine /Applications/MemoSim.app</code></p>
+    </div>
+    <div class="card"><span class="kicker">Windows</span><h3>Not Authenticode-signed</h3>
+      <p>SmartScreen may warn on the installer: <b>More info → Run anyway</b>. The installer is built by GitHub
+      Actions from the tagged source; the build log is linked from the release page.</p>
+      <p>Verify the download first, below, if you are installing on a managed machine.</p>
+    </div>
+  </div>
+  <p class="note mt2">Why we do not hide this: university and hospital IT will block an unsigned installer
+  anyway. Code signing and notarisation are on the list; the download page states the current state instead of
+  promising the future one.</p>
+</div></div>
+
+<section class="band"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">Verify</span><h2>Check the file before you run it</h2><p class="lede">Two commands, either platform; compare the hash with the value on this page.</p></div>
+  <div class="grid g2">
+    <div class="card"><span class="kicker">macOS · Linux</span>
+      <pre class="code" id="cmd-mac">shasum -a 256 ~/Downloads/MemoSim-1.1.4-macOS.dmg</pre>
+      <p class="mono" style="font-size:.72rem;word-break:break-all;color:var(--muted)">0cbb8dd375b40cad062d2d864376c6f422f6ad00931f3441e178560bfe49750a</p>
+    </div>
+    <div class="card"><span class="kicker">Windows · PowerShell</span>
+      <pre class="code" id="cmd-win">Get-FileHash .\MemoSim-1.1.4.exe -Algorithm SHA256</pre>
+      <p class="mono" style="font-size:.72rem;word-break:break-all;color:var(--muted)">0a580bea03550800f0db0bbfd8722361359c757595a5e238e55277ed85344481</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="band band-surface"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">First run</span><h2>What you need before the first model</h2><p class="lede">MemoSim runs without an account. The assistant needs an AI provider; the rest of the app does not.</p></div>
+  <div class="grid g3">
+    <article class="card "><h3>An endpoint, or none</h3><p>Settings takes an OpenAI- or Anthropic-compatible endpoint and a key, or a local server such as Ollama, LM Studio or llama.cpp. No provider is bundled and no key is included.</p></article>
+    <article class="card "><h3>Where the key lives</h3><p>Under your user profile, in the app's own settings store. It is not uploaded to a MemoSim server — there is no MemoSim server.</p></article>
+    <article class="card "><h3>Disk and memory</h3><p>Both installers bundle their own runtime, so nothing else is required. The app stores one SQLite database per user for chat history.</p></article>
+  </div>
+  <p class="note mt2"><a href="keys.html">Keys, cost and privacy →</a></p>
+</div></div>
+
+<section class="band"><div class="wrap">
+  <div class="grid g2" style="align-items:start">
+    <div class="article">
+      <h2>Known limitations of 1.1.4</h2>
+      <ul>
+        <li>No code signing and no notarisation (see above).</li>
+        <li>The Windows installer is built by GitHub Actions; it is not cross-built on macOS.</li>
+        <li>Reasoning control depends on the provider: if an endpoint ignores <code>reasoning_effort</code>, only the output budget applies.</li>
+        <li>Experiments run through BehaviorSpace on the desktop engine. The web edition of a model has no experiments.</li>
+        <li>Narrow windows scroll rather than reflow every widget; the layout targets desktop sizes.</li>
+      </ul>
+      <p class="note">The release notes for every version are in the <a href="changelog.html">changelog</a>.</p>
+    </div>
+    <div class="card">
+      <span class="kicker">Build from source</span>
+      <h3>GPL, and the source ships with every release</h3>
+      <p>The corresponding source archive is attached to each release (GPL-2.0 §3(a)). The desktop engine is a
+      modified fork of NetLogo; changed files carry a dated change notice.</p>
+      <p><a href="https://github.com/MemoSim/app">Repository</a> · <a href="netlogo.html#licence">licence and attribution</a></p>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="download.html">Download 1.1.4</a></li>
+          <li><a href="library/">Library</a></li>
+          <li><a href="memos/">Memos</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="research.html">Reproducibility and citation</a></li>
+          <li><a href="keys.html">Keys, cost and privacy</a></li>
+          <li><a href="netlogo.html">NetLogo and credits</a></li>
+          <li><a href="netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NetLogo, licence and credits — MemoSim</title>
+<meta name="description" content="MemoSim is a modified fork of NetLogo 7 under GPL-2.0-or-later: what is kept, what is added, what is not claimed, and the one file-format caution.">
+<link rel="canonical" href="https://memosim.com/netlogo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="NetLogo, licence and credits — MemoSim">
+<meta property="og:description" content="MemoSim is a modified fork of NetLogo 7 under GPL-2.0-or-later: what is kept, what is added, what is not claimed, and the one file-format caution.">
+<meta property="og:url" content="https://memosim.com/netlogo.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/touch-icon.png">
+<link rel="stylesheet" href="assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="library/">Library</a><a href="memos/">Memos</a><a href="docs.html">Docs</a><a href="research.html">Research</a><a href="work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <span class="eyebrow">Lineage and credits</span>
+  <h1 style="margin:.5rem 0 .9rem;font-size:clamp(2rem,4vw,2.75rem)">Built on NetLogo 7, on purpose</h1>
+  <p class="lede">MemoSim is a modified fork of NetLogo, the agent-based modeling environment developed at the
+  Center for Connected Learning at Northwestern University. The engine, the language and the published models
+  are the reason this software is worth building on.</p>
+  <div class="grid g3 mt3">
+    <article class="card "><span class="kicker">Kept</span><h3>Same engine</h3><p>The NetLogo 7 engine, the NetLogo language, BehaviorSpace, the model file format and the bundled Models Library all come from NetLogo.</p></article>
+    <article class="card "><span class="kicker">MemoSim</span><h3>Added</h3><p>The plan gate, the work log, pinned experiments, version history, the assistant pane, the live dashboard and the System Dynamics modeler.</p></article>
+    <article class="card "><span class="kicker">Independence</span><h3>Not claimed</h3><p>Not affiliated with, endorsed by, or supported by the NetLogo project, Uri Wilensky or Northwestern University. Not a replacement.</p></article>
+  </div>
+</div></section>
+
+<div id="licence" class="band band-surface"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">Licence</span><h2>GPL-2.0-or-later, with the obligations met</h2><p class="lede">Every release ships the licence, the attribution, the corresponding source and a compliance report.</p></div>
+  <div class="grid g2" style="align-items:start;gap:1.6rem">
+    <div class="article">
+      <p>MemoSim is free software under the <b>GNU General Public License, version 2 or any later version</b>.
+      You can use it, study it, change it and redistribute it under the same terms.</p>
+      <ul>
+        <li>Corresponding source is attached to every release (GPL-2.0 §3(a)).</li>
+        <li>Modified NetLogo source files carry a change notice with the date (§2(a)).</li>
+        <li><code>licenses/</code> ships inside the app: GPL-2.0, the project licence, third-party notices,
+        and the NetLogo Web attribution.</li>
+        <li>The adapted language reference derives from the NetLogo User Manual (© Uri Wilensky) and stays
+        under CC BY-SA 3.0.</li>
+        <li>The bundled Models Library mixes licences, including CC BY-NC-SA models. Redistribution free of
+        charge is fine; selling a build that contains them is not.</li>
+      </ul>
+    </div>
+    <dl class="kv "><div><dt>Project licence</dt><dd>GPL-2.0-or-later</dd></div><div><dt>Upstream</dt><dd>NetLogo 7 · GPL-2.0-or-later · © Uri Wilensky</dd></div><div><dt>Documentation</dt><dd>Adapted language reference · CC BY-SA 3.0</dd></div><div><dt>Source</dt><dd><a href="https://github.com/MemoSim/app">github.com/MemoSim/app</a></dd></div><div><dt>Compliance</dt><dd><a href="https://github.com/MemoSim/app/releases/download/v1.1.4/COMPLIANCE-REPORT.md">COMPLIANCE-REPORT.md</a></dd></div><div><dt>No endorsement</dt><dd>The NetLogo name is used descriptively only.</dd></div></dl>
+  </div>
+</div></div>
+
+<section class="band"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">Files</span><h2>One format, one caution</h2><p class="lede">Model files are ordinary .nlogox files. There is one incompatibility, and it is stated here rather than discovered later.</p></div>
+  <div class="grid g2" style="align-items:start">
+    <div class="card"><span class="kicker">Portability</span><h3>MemoSim writes the NetLogo 7.1 format</h3>
+      <p>The engine identifies itself as <code>NetLogo 7.1.0-alpha1</code> and stamps model files accordingly.
+      Stock NetLogo 7.0.4 reads that version string and refuses the file. Restamping the
+      <code>version</code> attribute in the XML header makes it openable; features MemoSim added, such as the
+      System Dynamics section, will not survive the trip.</p>
+      <p>Files you created in stock NetLogo open in MemoSim without changes.</p></div>
+    <div class="card"><span class="kicker">Credits</span><h3>What this stands on</h3>
+      <ul class="clean">
+        <li>NetLogo — Uri Wilensky, Center for Connected Learning, Northwestern University.</li>
+        <li>BehaviorSpace — the experiment engine inside NetLogo.</li>
+        <li>NetLogo Web — the browser engine and its attribution.</li>
+        <li>IBM Plex — the type family on this site and in the app (SIL OFL).</li>
+        <li>The Models Library contributors, whose work is the reason a library of models is meaningful.</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<div class="band band-surface"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">For the NetLogo community</span><h2>If you are happy in NetLogo, stay</h2></div>
+  <p class="statement">Nothing here is an argument against NetLogo. MemoSim exists for the step before a model is
+  good: the exploratory stage where the question is still moving and the assumptions are not settled. When a
+  model is finished, it is a NetLogo model, and it goes wherever NetLogo models go.
+  <a href="https://github.com/MemoSim/app/discussions">Discussion is on GitHub</a>, and corrections are welcome — including to the
+  claims on this page.</p>
+</div></div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="download.html">Download 1.1.4</a></li>
+          <li><a href="library/">Library</a></li>
+          <li><a href="memos/">Memos</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="research.html">Reproducibility and citation</a></li>
+          <li><a href="keys.html">Keys, cost and privacy</a></li>
+          <li><a href="netlogo.html">NetLogo and credits</a></li>
+          <li><a href="netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+
+</body>
+</html>

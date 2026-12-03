@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coastal erosion and managed retreat — MemoSim library</title>
+<meta name="description" content="This model simulates a simplified coastline where land (green) is eroded by the sea (blue) over time.">
+<link rel="canonical" href="https://memosim.com/library/coastal-erosion-and-managed-retreat.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Coastal erosion and managed retreat — MemoSim library">
+<meta property="og:description" content="This model simulates a simplified coastline where land (green) is eroded by the sea (blue) over time.">
+<meta property="og:url" content="https://memosim.com/library/coastal-erosion-and-managed-retreat.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../library/">Library</a><span>/</span><span>Natural and environmental sciences</span></p>
+  <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">Coastal erosion and managed retreat</h1>
+  <p class="lede">This model simulates a simplified coastline where land (green) is eroded by the sea (blue) over time.</p>
+  <div class="row mt2">
+    <a class="btn btn-primary" href="files/coastal-erosion-and-managed-retreat.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
+    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+  </div>
+  <div class="callout warn"><b>Read the assumptions first.</b> The model itself says it is illustrative and uncalibrated. Treat its output as a demonstration of a mechanism, not an estimate of a real system.</div>
+  <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">
+    <div class="article"><p><strong>Category:</strong> Natural and Environmental Sciences <strong>Status:</strong> Illustrative and uncalibrated. This is a teaching model, not a scientifically validated prediction.</p>
+<h3>Overview</h3>
+<p>This model simulates a simplified coastline where land (green) is eroded by the sea (blue) over time. A seawall can be built to slow erosion, but it creates "end effects" where the unprotected flanks erode faster. When the land behind the wall shrinks below a threshold, <strong>managed retreat</strong> is triggered: the wall is abandoned and the coast stabilises at a new, landward position.</p>
+<h3>How it works</h3>
+<ul>
+<li><strong>Patches</strong> represent a grid of land and sea. Land is on the left (negative x), sea on the right (positive x).</li>
+<li><strong>Erosion:</strong> Each tick, sea patches at the coastline may erode the adjacent land patch. The probability is controlled by <code>wave-energy</code>.</li>
+<li><strong>Seawall:</strong> When <code>build-seawall</code> is on, a wall is placed at the coastline. It blocks erosion at its column but increases erosion at the top and bottom rows (end effects).</li>
+<li><strong>Managed retreat:</strong> When <code>managed-retreat?</code> is on and the land behind the wall drops below <code>retreat-threshold</code>, the wall is abandoned. Erosion then proceeds at a slightly higher rate (exposed land), and the coast eventually stabilises.</li>
+</ul>
+<h3>Controls</h3>
+<p>| Control | Type | Range | Default | Description | |---|---|---|---|---| | <code>initial-coastline</code> | slider | -16 to 0 | -8 | Starting x-position of the coastline (more negative = more land) | | <code>wave-energy</code> | slider | 1 to 10 | 3 | Erosion probability per tick (higher = faster erosion) | | <code>build-seawall</code> | switch | on/off | on | Whether to build a seawall at the coastline | | <code>managed-retreat?</code> | switch | on/off | on | Whether to trigger managed retreat when land behind the wall is low | | <code>retreat-threshold</code> | slider | 0 to 100 | 30 | Minimum land patches behind the wall before retreat is triggered |</p>
+<h3>Monitors and plots</h3>
+<ul>
+<li><strong>Land area (patches):</strong> Current number of land patches.</li>
+<li><strong>Total land lost:</strong> Cumulative number of land patches eroded.</li>
+<li><strong>Wall status:</strong> "none", "built", or "abandoned".</li>
+<li><strong>Plot:</strong> Land area (green) and cumulative land lost (red) over time.</li>
+</ul>
+<h3>Assumptions and limitations</h3>
+<ul>
+<li>The coastline is a straight vertical line; no curvature, bays, or headlands.</li>
+<li>Erosion is stochastic and uniform along the coast (except for end effects at the wall).</li>
+<li>No sediment supply, no vegetation, no human adaptation beyond the wall and retreat.</li>
+<li>The world is bounded (33×33 patches); the sea does not expand beyond the right edge.</li>
+<li>All parameters are arbitrary and chosen for demonstration, not calibrated to any real location.</li>
+<li>The model is <strong>illustrative only</strong> and should not be used for planning or policy decisions.</li>
+</ul>
+<h3>Suggested experiments</h3>
+<p>1. Run with <code>build-seawall</code> on and <code>managed-retreat?</code> off to see the wall slow erosion but create end effects. 2. Run with both on to see the wall built, then abandoned when land behind it drops below the threshold. 3. Vary <code>wave-energy</code> to see how faster erosion changes the timing of retreat. 4. Change <code>retreat-threshold</code> to see how the timing of managed retreat shifts.</p></div>
+    <div style="display:grid;gap:1rem;align-content:start"><dl class="kv "><div><dt>Field</dt><dd>Natural and environmental sciences</dd></div><div><dt>Model file</dt><dd><code>Coastal-erosion-and-managed-retreat-3232c86c6bee.nlogox</code> · 43 KB</dd></div><div><dt>Controls</dt><dd><code>initial-coastline</code>, <code>wave-energy</code>, <code>retreat-threshold</code></dd></div><div><dt>Reporters</dt><dd><code>land-area</code>, <code>land-lost</code>, <code>wall-status</code></dd></div><div><dt>Procedures</dt><dd><code>setup</code>, <code>go</code>, <code>build-wall</code>, <code>abandon-wall</code>, <code>erode-coast</code>, <code>land-area</code>, <code>land-lost</code>, <code>wall-status</code></dd></div><div><dt>Experiment</dt><dd>none pinned in this file</dd></div><div><dt>Documentation</dt><dd>5/7 · 474 words in the Info tab</dd></div></dl></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

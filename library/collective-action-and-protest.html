@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Collective action and protest — MemoSim library</title>
+<meta name="description" content="Each tick, every person (in random order) computes a personal incentive: incentive = conviction + social-weight × (share of nearby protesters) − cost-weight × resolve - conviction ">
+<link rel="canonical" href="https://memosim.com/library/collective-action-and-protest.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Collective action and protest — MemoSim library">
+<meta property="og:description" content="Each tick, every person (in random order) computes a personal incentive: incentive = conviction + social-weight × (share of nearby protesters) − cost-weight × resolve - conviction ">
+<meta property="og:url" content="https://memosim.com/library/collective-action-and-protest.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../library/">Library</a><span>/</span><span>Social sciences</span></p>
+  <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">Collective action and protest</h1>
+  <p class="lede">Each tick, every person (in random order) computes a personal incentive: incentive = conviction + social-weight × (share of nearby protesters) − cost-weight × resolve - conviction (0–1): personal benefit of joining, fixed per person.</p>
+  <div class="row mt2">
+    <a class="btn btn-primary" href="files/collective-action-and-protest.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
+    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+  </div>
+  <div class="callout warn"><b>Read the assumptions first.</b> The model itself says it is illustrative and uncalibrated. Treat its output as a demonstration of a mechanism, not an estimate of a real system.</div>
+  <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">
+    <div class="article"><p><strong>Category:</strong> Social Sciences <strong>Status:</strong> Illustrative and uncalibrated. This is a teaching model, not a scientifically validated result.</p>
+<h3>What it shows</h3>
+<p>A bounded population of 120 people on a small 33×33 toroidal world. Each person has one of four stances:</p>
+<ul>
+<li><strong>Opponent</strong> (blue) – actively against the protest</li>
+<li><strong>Neutral</strong> (gray) – undecided</li>
+<li><strong>Supporter</strong> (orange) – sympathetic but not on the street</li>
+<li><strong>Protester</strong> (red) – actively participating</li>
+</ul>
+<p>The model illustrates how a small committed core can grow into a larger movement through <strong>social pressure</strong> (people are more likely to join when they see neighbors protesting), and how the movement can shrink when local support evaporates.</p>
+<h3>Mechanism</h3>
+<p>Each tick, every person (in random order) computes a personal <strong>incentive</strong>:</p>
+<p><code>`</code> incentive = conviction + social-weight × (share of nearby protesters) − cost-weight × resolve <code>`</code></p>
+<ul>
+<li><code>conviction</code> (0–1): personal benefit of joining, fixed per person.</li>
+<li><code>resolve</code> (0–1): personal cost of protesting (risk, effort), fixed per person.</li>
+<li><code>social-weight</code> and <code>cost-weight</code> are global sliders that scale the social and cost terms.</li>
+</ul>
+<p>Stance transitions:</p>
+<p>| From | To | Condition | |---|---|---| | Supporter | Protester | incentive &gt; 0.3 | | Neutral | Supporter | incentive &gt; 0.1 | | Neutral | Opponent | incentive &lt; −0.5 | | Protester | Neutral | incentive &lt; −0.4 | | Opponent | Neutral | share of nearby protesters &gt; 0.6 |</p>
+<p>Patch color (blue → red) shows local protest pressure (protesters minus opponents on that patch).</p>
+<h3>Controls</h3>
+<ul>
+<li><strong>Setup</strong> – resets the world, places 120 people, seeds <code>initial-protesters</code> committed protesters.</li>
+<li><strong>Go</strong> – runs the model one tick per step (forever button).</li>
+<li><strong>initial-protesters</strong> (0–40, default 8) – size of the committed core at setup.</li>
+<li><strong>social-weight</strong> (0–2, default 1) – how strongly nearby protesters pull people in.</li>
+<li><strong>cost-weight</strong> (0–2, default 1) – how strongly personal cost deters people.</li>
+</ul>
+<h3>Monitors and plot</h3>
+<ul>
+<li>Monitors: counts of protesters, supporters, neutrals, opponents.</li>
+<li>Plot: the four counts over time.</li>
+</ul>
+<h3>Units</h3>
+<ul>
+<li>Time: ticks (one tick = one decision round).</li>
+<li>Counts: number of people (out of 120).</li>
+<li>Weights: dimensionless multipliers.</li>
+</ul>
+<h3>Assumptions and limitations</h3>
+<ul>
+<li>People are placed uniformly at random and move not at all; "neighbors" are the 8 surrounding patches.</li>
+<li>Conviction and resolve are fixed per person (no learning, no fatigue, no external events).</li>
+<li>There is no police, no media, no network structure beyond the 8-neighbor grid.</li>
+<li>The model is <strong>illustrative and uncalibrated</strong>: parameters are not fitted to any real protest. It is meant to show the <em>logic</em> of collective action (thresholds + social pressure), not to predict real outcomes.</li>
+</ul></div>
+    <div style="display:grid;gap:1rem;align-content:start"><dl class="kv "><div><dt>Field</dt><dd>Social sciences</dd></div><div><dt>Model file</dt><dd><code>Collective-action-and-protest-d5fea2953120.nlogox</code> · 42 KB</dd></div><div><dt>Controls</dt><dd><code>initial-protesters</code>, <code>social-weight</code>, <code>cost-weight</code></dd></div><div><dt>Reporters</dt><dd><code>person-color</code></dd></div><div><dt>Procedures</dt><dd><code>setup</code>, <code>go</code>, <code>decide</code>, <code>update-counts</code>, <code>person-color</code></dd></div><div><dt>Experiment</dt><dd>none pinned in this file</dd></div><div><dt>Documentation</dt><dd>5/7 · 381 words in the Info tab</dd></div></dl></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

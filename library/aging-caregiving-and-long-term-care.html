@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aging caregiving and long term care — MemoSim library</title>
+<meta name="description" content="This is an illustrative, uncalibrated NetLogo Web model that simulates a small population of people aging over time, developing care needs, receiving informal caregiving, and poten">
+<link rel="canonical" href="https://memosim.com/library/aging-caregiving-and-long-term-care.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Aging caregiving and long term care — MemoSim library">
+<meta property="og:description" content="This is an illustrative, uncalibrated NetLogo Web model that simulates a small population of people aging over time, developing care needs, receiving informal caregiving, and poten">
+<meta property="og:url" content="https://memosim.com/library/aging-caregiving-and-long-term-care.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../library/">Library</a><span>/</span><span>Health and life sciences</span></p>
+  <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">Aging caregiving and long term care</h1>
+  <p class="lede">This is an illustrative, uncalibrated NetLogo Web model that simulates a small population of people aging over time, developing care needs, receiving informal caregiving, and potentially being admitted to a care home.</p>
+  <div class="row mt2">
+    <a class="btn btn-primary" href="files/aging-caregiving-and-long-term-care.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
+    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+  </div>
+  <div class="callout warn"><b>Read the assumptions first.</b> The model itself says it is illustrative and uncalibrated. Treat its output as a demonstration of a mechanism, not an estimate of a real system.</div>
+  <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">
+    <div class="article"><h3>Overview</h3>
+<p>This is an <strong>illustrative, uncalibrated</strong> NetLogo Web model that simulates a small population of people aging over time, developing care needs, receiving informal caregiving, and potentially being admitted to a care home. It is <strong>not</strong> a scientifically validated result and should not be used for policy decisions.</p>
+<h3>Mechanism</h3>
+<ul>
+<li><strong>Aging:</strong> Each person's age increases by 1 per tick.</li>
+<li><strong>Health decline:</strong> Health decreases with age (faster after 50) plus a random shock each tick.</li>
+<li><strong>Care needs:</strong> As health drops below thresholds (70, 40), care needs increase.</li>
+<li><strong>Death:</strong> People with very low health (below 10) have a 5% chance per tick of dying.</li>
+<li><strong>Caregiving:</strong> People with care needs are paired with available caregivers (people with no care needs of their own).</li>
+<li><strong>Care home:</strong> People with high care needs (above 5) may be admitted to a care home if capacity is available.</li>
+<li><strong>Costs:</strong> Total care cost accumulates based on care home residents and caregiver hours.</li>
+</ul>
+<h3>Controls</h3>
+<ul>
+<li><strong>Initial people:</strong> Number of people at setup (20–100, default 60).</li>
+<li><strong>Care home capacity:</strong> Maximum number of care home beds (5–25, default 12).</li>
+<li><strong>Caregiver capacity:</strong> Maximum number of available caregivers (10–60, default 40).</li>
+<li><strong>Care home cost:</strong> Cost per care home resident per tick (5–20, default 10).</li>
+</ul>
+<h3>Units</h3>
+<ul>
+<li><strong>Time:</strong> Ticks (1 tick ≈ 1 year in this simplified model).</li>
+<li><strong>Health:</strong> 0–100 scale.</li>
+<li><strong>Care needs:</strong> 0–10+ scale.</li>
+<li><strong>Cost:</strong> Arbitrary units per tick.</li>
+</ul>
+<h3>Assumptions</h3>
+<ul>
+<li>Health declines linearly with age plus random variation.</li>
+<li>Care needs are a simple function of health thresholds.</li>
+<li>Caregivers are drawn from the same population (informal care).</li>
+<li>Care home admission is based solely on care needs and capacity.</li>
+<li>No recovery, no migration, no economic feedback.</li>
+</ul>
+<h3>Limitations</h3>
+<ul>
+<li>This is a <strong>simplified, illustrative</strong> model.</li>
+<li>It does not capture real demographic, medical, or economic dynamics.</li>
+<li>Parameters are <strong>not calibrated</strong> to real data.</li>
+<li>Results are for educational purposes only.</li>
+</ul></div>
+    <div style="display:grid;gap:1rem;align-content:start"><dl class="kv "><div><dt>Field</dt><dd>Health and life sciences</dd></div><div><dt>Model file</dt><dd><code>Aging-caregiving-and-long-term-care-4381966c3bdb.nlogox</code> · 42 KB</dd></div><div><dt>Controls</dt><dd><code>initial-people</code>, <code>care-home-capacity</code>, <code>caregiver-capacity</code>, <code>care-home-cost</code></dd></div><div><dt>Reporters</dt><dd><code>avg-health</code>, <code>avg-care-needs</code>, <code>count-care-home</code>, <code>count-with-caregiver</code>, <code>alive-count</code></dd></div><div><dt>Procedures</dt><dd><code>setup</code>, <code>go</code>, <code>avg-health</code>, <code>avg-care-needs</code>, <code>count-care-home</code>, <code>count-with-caregiver</code>, <code>alive-count</code></dd></div><div><dt>Experiment</dt><dd>none pinned in this file</dd></div><div><dt>Documentation</dt><dd>5/7 · 303 words in the Info tab</dd></div></dl></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

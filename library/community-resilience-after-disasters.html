@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Community resilience after disasters — MemoSim library</title>
+<meta name="description" content="This model simulates how a small community of households recovers after a localized disaster (e.g., a flood, earthquake, or storm).">
+<link rel="canonical" href="https://memosim.com/library/community-resilience-after-disasters.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Community resilience after disasters — MemoSim library">
+<meta property="og:description" content="This model simulates how a small community of households recovers after a localized disaster (e.g., a flood, earthquake, or storm).">
+<meta property="og:url" content="https://memosim.com/library/community-resilience-after-disasters.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../library/">Library</a><span>/</span><span>Social sciences</span></p>
+  <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">Community resilience after disasters</h1>
+  <p class="lede">This model simulates how a small community of households recovers after a localized disaster (e.g., a flood, earthquake, or storm).</p>
+  <div class="row mt2">
+    <a class="btn btn-primary" href="files/community-resilience-after-disasters.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
+    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+  </div>
+  <div class="callout warn"><b>Read the assumptions first.</b> The model itself says it is illustrative and uncalibrated. Treat its output as a demonstration of a mechanism, not an estimate of a real system.</div>
+  <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">
+    <div class="article"><p><strong>Category:</strong> Social Sciences <strong>Status:</strong> Illustrative and uncalibrated. This is a teaching model, not a scientifically validated result.</p>
+<h3>Overview</h3>
+<p>This model simulates how a small community of households recovers after a localized disaster (e.g., a flood, earthquake, or storm). The key idea is that <strong>resilience</strong> — a household's capacity to cope and recover — is not fixed. It erodes when a household is damaged, and it recovers over time, faster when the household is connected to intact local infrastructure.</p>
+<h3>Mechanisms</h3>
+<p>1. <strong>Disaster trigger.</strong> At tick 0, a circular zone of radius <code>disaster-radius</code> is destroyed. All patches in the zone lose their infrastructure, and all households on those patches are damaged (resilience drops to 30% of its previous value).</p>
+<p>2. <strong>Household recovery.</strong> Each tick, every household's resilience moves toward 100 at a base rate of 2%. If the household is connected to intact infrastructure (patch infrastructure &gt; 50), the recovery rate increases by 3%. If a household is damaged and not being helped, it loses an additional 5% of its remaining resilience gap each tick.</p>
+<p>3. <strong>Mutual aid.</strong> Households with resilience &gt; 60 can help a neighboring household that needs help (resilience &lt; 40). The helper loses 5 resilience; the helped household gains 8.</p>
+<p>4. <strong>Responders.</strong> Responders move toward the nearest damaged household and, when close, boost that household's resilience by 15. They also repair destroyed infrastructure on their current patch at <code>repair-speed</code> points per tick.</p>
+<p>5. <strong>Infrastructure.</strong> Destroyed patches lose 2 infrastructure points per tick (degradation). When a patch's infrastructure reaches 100, it is no longer considered destroyed. Households on patches with infrastructure &gt; 50 are "connected" and recover faster.</p>
+<p>6. <strong>Absorbing state.</strong> A household whose resilience reaches 0 is "lost" (shown in dark red). It no longer recovers or helps others. Ticks continue after all households have reached an absorbing state so the plot can show the full trajectory.</p>
+<h3>Controls</h3>
+<p>| Widget | Range | Default | Meaning | |---|---|---|---| | initial-households | 10–100 | 50 | Number of households in the community | | initial-responders | 1–20 | 5 | Number of emergency responders | | disaster-radius | 2–8 | 4 | Radius (in patches) of the disaster zone | | repair-speed | 1–20 | 5 | Infrastructure points restored per tick by a responder |</p>
+<h3>Monitors and Plots</h3>
+<ul>
+<li><strong>Households resilient (&gt;60):</strong> count of households with resilience above 60.</li>
+<li><strong>Households lost (resilience=0):</strong> count of households that have been completely overwhelmed.</li>
+<li><strong>Avg resilience:</strong> mean resilience across all surviving households.</li>
+<li><strong>Plot:</strong> three pens tracking resilient households (green), lost households (red), and average resilience (blue) over time.</li>
+</ul>
+<h3>Assumptions and Limitations</h3>
+<ul>
+<li>The world is a small toroidal grid (41×41 patches) with a bounded population (≤100 households, ≤20 responders).</li>
+<li>Resilience is a single scalar (0–100) that abstracts over many real-world factors (income, social capital, physical damage, etc.).</li>
+<li>The disaster is a single circular event at tick 0; there is no secondary damage, no new disasters, and no migration.</li>
+<li>Responders are identical and unlimited in capacity; they do not fatigue.</li>
+<li>Infrastructure is a single value per patch; there is no network topology.</li>
+<li>All parameters are illustrative and <strong>not calibrated</strong> to any real disaster. The model is intended for teaching and exploration, not prediction.</li>
+</ul>
+<h3>How to Use</h3>
+<p>1. Press <strong>Setup</strong> to place households and responders and reset the clock. 2. Adjust the sliders if you want a different community size, responder count, disaster size, or repair speed. 3. Press <strong>Go</strong> to run the simulation. The disaster triggers at tick 0; watch the plot to see how the community's resilience evolves. 4. Press <strong>Setup</strong> again to reset and try a different configuration.</p></div>
+    <div style="display:grid;gap:1rem;align-content:start"><dl class="kv "><div><dt>Field</dt><dd>Social sciences</dd></div><div><dt>Model file</dt><dd><code>Community-resilience-after-disasters-e9eb645e2d80.nlogox</code> · 45 KB</dd></div><div><dt>Controls</dt><dd><code>initial-households</code>, <code>initial-responders</code>, <code>disaster-radius</code>, <code>repair-speed</code></dd></div><div><dt>Reporters</dt><dd><code>resilient-count</code>, <code>lost-count</code>, <code>avg-resilience</code></dd></div><div><dt>Procedures</dt><dd><code>setup</code>, <code>go</code>, <code>trigger-disaster</code>, <code>recolor</code>, <code>resilient-count</code>, <code>lost-count</code>, <code>avg-resilience</code>, <code>recolor-household</code></dd></div><div><dt>Experiment</dt><dd>none pinned in this file</dd></div><div><dt>Documentation</dt><dd>5/7 · 583 words in the Info tab</dd></div></dl></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

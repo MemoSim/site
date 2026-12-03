@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Docs — MemoSim</title>
+<meta name="description" content="Quickstart, the assistant's rules, experiments, the offline manual and the five failures that actually happen.">
+<link rel="canonical" href="https://memosim.com/docs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Docs — MemoSim">
+<meta property="og:description" content="Quickstart, the assistant's rules, experiments, the offline manual and the five failures that actually happen.">
+<meta property="og:url" content="https://memosim.com/docs.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/touch-icon.png">
+<link rel="stylesheet" href="assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="library/">Library</a><a href="memos/">Memos</a><a href="docs.html" aria-current="page">Docs</a><a href="research.html">Research</a><a href="work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <span class="eyebrow">Docs</span>
+  <h1 style="margin:.5rem 0 .9rem;font-size:clamp(2rem,4vw,2.75rem)">The field manual</h1>
+  <p class="lede">Five minutes to a first model, then the parts that matter when something goes wrong: the plan
+  gate, pinned experiments, versions, and what the assistant does when a provider fails.</p>
+  <div class="grid g3 mt3">
+    <article class="card "><span class="kicker">Tutorial</span><h3>First model</h3><p>From an empty window to a running experiment, in five steps.</p></article>
+    <article class="card "><span class="kicker">Behaviour</span><h3>The assistant</h3><p>Plan policy, the work log, pinning, finish step, restore.</p></article>
+    <article class="card "><span class="kicker">Reference</span><h3>Offline manual</h3><p>The whole manual ships with the app, as one HTML file and one PDF. Works with no network.</p></article>
+  </div>
+</div></section>
+
+<div id="quickstart" class="band band-surface"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">Quickstart</span><h2>Five steps to a first run</h2><p class="lede">Nothing here needs an account. Steps 3–5 need a provider; 1, 2 and 6 do not.</p></div>
+  <ol class="clean" style="display:grid;gap:.9rem;font-size:1rem">
+    <li><b>Install.</b> Drag MemoSim to Applications, right-click → Open the first time. On Windows, run the
+    installer past SmartScreen. <a href="download.html">Downloads and checksums →</a></li>
+    <li><b>Open a model.</b> File → Open, and pick anything from the <a href="library/">library</a>. The
+    Segregation model is the shortest path: two sliders, one plot.</li>
+    <li><b>Connect a provider.</b> Settings → AI connection: choose OpenAI-compatible or Anthropic-compatible,
+    paste the endpoint and the key. A local server works here too. <a href="keys.html">Keys, cost and privacy →</a></li>
+    <li><b>Ask for a change in plain language.</b> "Add a monitor for the mean share of same-group neighbours."
+    The assistant answers with a <b>plan</b>, not a diff.</li>
+    <li><b>Approve, then run.</b> Press <b>Approve &amp; build</b>. When the code change lands, define an
+    experiment and run it: the model is pinned while it runs.</li>
+    <li><b>Question it.</b> Open the work log, read the diff, open Model history and restore the version
+    before your change. Nothing is lost.</li>
+  </ol>
+</div></div>
+
+<section id="assistant" class="band"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">The assistant</span><h2>What it will and will not do</h2><p class="lede">The assistant is a collaborator with a gate, not an oracle. These are its rules, as implemented in 1.1.4.</p></div>
+  <div class="grid g2">
+    <div class="card"><span class="kicker">Plan</span><h3>It proposes before it writes</h3>
+      <p>The <code>propose_plan</code> step restates your request and describes how the model will address it:
+      agents, environment, rules, measured outputs, levers, assumptions, and what will change. Nothing is
+      written until you press <b>Approve &amp; build</b>; <b>Change something</b> sends a correction and it
+      re-plans.</p>
+      <p>Policy is per workspace: <code>auto</code> (new models and structural changes need a plan, small tweaks
+      do not), <code>always</code>, or <code>off</code>. Writing tools refuse to run while the gate is closed
+      and say why.</p></div>
+    <div class="card"><span class="kicker">Log</span><h3>One work log per turn</h3>
+      <p>Every tool call, notice, duration and code diff of a turn lives in one collapsible block. While the
+      turn runs, the header shows the phase, a monotonic action count, thinking tokens and elapsed time with an
+      indeterminate bar — no invented "step 3 of 12".</p>
+      <p>Each row expands to the arguments and the result; failures open with the error text.</p></div>
+    <div class="card"><span class="kicker">Pin</span><h3>The approved model cannot drift</h3>
+      <p><code>define_experiment</code> pins the model: code, widget and world edits are refused until the run
+      finishes or you press <b>Unlock</b> in the header.</p>
+      <p><code>run_experiment</code> refuses to start if the model changed after the experiment was defined,
+      and estimates how many runs the parameter space implies before it begins.</p></div>
+    <div class="card"><span class="kicker">Versions</span><h3>Every change is restorable</h3>
+      <p>Each successful change is stored as a version; <b>Model history</b> restores any of them.
+      <b>Finish step</b> stops gracefully after the current step and keeps what was applied.</p></div>
+  </div>
+  <h3 class="mt3">When a provider fails</h3>
+  <p class="note">Failures are classified — rejected key, rate limit, wrong URL, unsupported model, context
+  overflow, upstream error, network, timeout — each with its own handling and a one-line instruction. A stalled
+  stream is a timeout that is retried; a stream that dies on its own is retried too; pressing Stop still stops
+  immediately. <b>Connection diagnostics</b> in the header show the model, endpoint, latency of a live test and
+  recent events.</p>
+</div></section>
+
+<div id="experiments" class="band band-surface"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">Experiments</span><h2>Repetitions, sweeps, and the clock</h2><p class="lede">Experiments run through BehaviorSpace on the desktop engine. The web edition of a model has no experiments.</p></div>
+  <div class="grid g2" style="align-items:start">
+    <div class="article">
+      <p>An experiment is a saved definition: which parameters vary, how many repetitions per combination, a
+      time limit, and which reporters are recorded. Ask for one in plain language — "sweep min-fraction from 0
+      to 0.7 in steps of 0.1, 12 repetitions, 150 ticks, record the mean same-group share" — and the assistant
+      writes it, then runs it headless.</p>
+      <p>The run writes a table, one row per run at the recording interval, with the parameter values
+      prepended. That table is what the <a href="memos/">Memos</a> publish beside their sentences.</p>
+      <p class="note">This engine's experiment format does not accept a value set inside one file, so a sweep
+      is written as one model copy per value. The Memo files and their READMEs show exactly how.</p>
+    </div>
+    <dl class="kv "><div><dt>Setup</dt><dd>your <code>setup</code> procedure</dd></div><div><dt>Step</dt><dd>your <code>go</code> procedure</dd></div><div><dt>Time limit</dt><dd>ticks per run</dd></div><div><dt>Repetitions</dt><dd>runs per parameter combination</dd></div><div><dt>Metrics</dt><dd>reporters recorded at the end of each run</dd></div><div><dt>Output</dt><dd>CSV table, plus the model file it ran</dd></div></dl>
+  </div>
+</div></div>
+
+<section class="band"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">Reference</span><h2>Offline, because a lab machine is often offline</h2><p class="lede">The app ships the manual, the language dictionary and the licences as local files. Nothing here fetches a page.</p></div>
+  <div class="grid g3">
+    <div class="card"><span class="kicker">PDF</span><h3>Field manual</h3>
+      <p>The complete manual as one printable PDF, inside <code>docs/</code> in the app. Also published here:
+      7.5 MB, no network needed.</p>
+      <p><a class="btn btn-ghost btn-sm" href="assets/manual.pdf">Open the manual (PDF)</a></p></div>
+    <div class="card"><span class="kicker">HTML</span><h3>Single-file manual</h3>
+      <p>The same content as one self-contained HTML file, searchable, with the dictionary built in. Opens in
+      any browser, including on a machine where MemoSim is not installed.</p></div>
+    <div class="card"><span class="kicker">Dictionary</span><h3>Language reference</h3>
+      <p>Every NetLogo primitive, offline, with the adapted language reference. The assistant reads the
+      dictionary before it reads the web.</p></div>
+  </div>
+</div></section>
+
+<div class="band band-surface"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">Troubleshooting</span><h2>The five things that actually go wrong</h2></div>
+  <div class="tablewrap"><table class=""><thead><tr><th class="">Symptom</th><th class="">What it means</th><th class="">What to do</th></tr></thead><tbody><tr><td class="">macOS: “cannot verify the developer”</td><td class="">The app is ad-hoc signed and not notarised.</td><td class="">Right-click → Open once, or <code>xattr -dr com.apple.quarantine /Applications/MemoSim.app</code>.</td></tr><tr><td class="">Windows: SmartScreen blocks the installer</td><td class="">No Authenticode signature.</td><td class="">More info → Run anyway after checking the SHA-256.</td></tr><tr><td class="">“Rejected key” in the assistant</td><td class="">The provider refused the credential or the endpoint path.</td><td class="">Open Connection diagnostics: it shows the endpoint, a live latency test and the failing request.</td></tr><tr><td class="">The assistant stops with a plan card instead of building</td><td class="">The plan gate is doing its job.</td><td class="">Approve &amp; build, or Change something. Policy is per workspace: auto, always, off.</td></tr><tr><td class="">“Model changed after the experiment was defined”</td><td class="">The pin refused a run on a drifted model.</td><td class="">Unlock in the header, re-define the experiment, or restore the version the experiment used.</td></tr></tbody></table></div>
+</div></div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="download.html">Download 1.1.4</a></li>
+          <li><a href="library/">Library</a></li>
+          <li><a href="memos/">Memos</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="research.html">Reproducibility and citation</a></li>
+          <li><a href="keys.html">Keys, cost and privacy</a></li>
+          <li><a href="netlogo.html">NetLogo and credits</a></li>
+          <li><a href="netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+
+</body>
+</html>

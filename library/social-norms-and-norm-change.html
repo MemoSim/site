@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Social norms and norm change — MemoSim library</title>
+<meta name="description" content="The world holds a bounded population of people (default 150).">
+<link rel="canonical" href="https://memosim.com/library/social-norms-and-norm-change.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Social norms and norm change — MemoSim library">
+<meta property="og:description" content="The world holds a bounded population of people (default 150).">
+<meta property="og:url" content="https://memosim.com/library/social-norms-and-norm-change.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../library/">Library</a><span>/</span><span>Social sciences</span></p>
+  <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">Social norms and norm change</h1>
+  <p class="lede">The world holds a bounded population of people (default 150).</p>
+  <div class="row mt2">
+    <a class="btn btn-primary" href="files/social-norms-and-norm-change.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
+    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+  </div>
+  <div class="callout warn"><b>Read the assumptions first.</b> The model itself says it is illustrative and uncalibrated. Treat its output as a demonstration of a mechanism, not an estimate of a real system.</div>
+  <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">
+    <div class="article"><p>An <strong>illustrative, uncalibrated</strong> educational model of how a social norm is maintained and how it can change. It is a simplified Schelling-style conformity model, not a scientifically validated result.</p>
+<h3>Mechanism</h3>
+<ul>
+<li>The world holds a <strong>bounded population</strong> of people (default 150).</li>
+<li>Each person follows either the <strong>old norm</strong> (blue) or a <strong>new behaviour</strong> (red).</li>
+<li>Every tick, each person looks at their neighbours. If the <em>other</em> behaviour is a clear majority among neighbours, the person switches to it. This is the <strong>conformity</strong> mechanism that maintains and spreads norms.</li>
+<li>A small amount of <strong>conformity noise</strong> makes people less perfectly conformist, so the old norm does not collapse instantly and the system can sit in a stable state for a while.</li>
+<li>A few <strong>pioneers</strong> (influencers) occasionally adopt the new behaviour on their own. They seed change; once enough people switch, conformity takes over and the new behaviour can become the norm.</li>
+<li>The model tracks the <strong>share of the population using the new behaviour</strong> over time.</li>
+</ul>
+<h3>Controls</h3>
+<ul>
+<li><strong>population-size</strong> (50–300, default 150): number of people.</li>
+<li><strong>pioneer-share</strong> (0–30%, default 5%): fraction of people who are influencers.</li>
+<li><strong>pioneer-adoption</strong> (0–20%/tick, default 3%): per-tick chance a pioneer adopts the new behaviour on their own.</li>
+<li><strong>conformity-noise</strong> (0–0.5, default 0.1): how much noise weakens conformity. Higher = people switch less readily.</li>
+</ul>
+<h3>Units</h3>
+<ul>
+<li>Percentages are shares of the population.</li>
+<li><code>pioneer-adoption</code> is a per-tick probability (in percent).</li>
+<li><code>conformity-noise</code> is a dimensionless fraction (0 = perfect conformity, 0.5 = very weak).</li>
+</ul>
+<h3>Assumptions and limitations</h3>
+<ul>
+<li>People are placed randomly on a toroidal (wrapping) grid and interact only with their 8 neighbours.</li>
+<li>Behaviour is binary (old vs new); there is no gradual adoption, no cost/benefit, and no memory.</li>
+<li>Pioneers only ever adopt the new behaviour; they never revert.</li>
+<li>The model is <strong>illustrative and uncalibrated</strong>: parameters are chosen for pedagogical clarity, not fitted to any real data. It is meant to show the <em>logic</em> of norm maintenance and norm change, not to predict real-world outcomes.</li>
+<li>The simulation runs indefinitely (ticks keep advancing even after the population reaches an absorbing state such as everyone using the new behaviour), so it can run for at least 100 ticks.</li>
+</ul>
+<h3>What to try</h3>
+<ul>
+<li>Increase <strong>pioneer-share</strong> or <strong>pioneer-adoption</strong> to see the new behaviour take over faster.</li>
+<li>Raise <strong>conformity-noise</strong> to see the old norm persist longer.</li>
+<li>Watch the plot: a slow rise followed by a rapid jump illustrates a <strong>tipping point</strong> in norm change.</li>
+</ul></div>
+    <div style="display:grid;gap:1rem;align-content:start"><dl class="kv "><div><dt>Field</dt><dd>Social sciences</dd></div><div><dt>Model file</dt><dd><code>Social-norms-and-norm-change-aaa9e6df0045.nlogox</code> · 40 KB</dd></div><div><dt>Controls</dt><dd><code>population-size</code>, <code>pioneer-share</code>, <code>pioneer-adoption</code>, <code>conformity-noise</code></dd></div><div><dt>Reporters</dt><dd><code>share-new</code></dd></div><div><dt>Procedures</dt><dd><code>setup</code>, <code>go</code>, <code>recolor</code>, <code>share-new</code></dd></div><div><dt>Experiment</dt><dd>none pinned in this file</dd></div><div><dt>Documentation</dt><dd>4/7 · 409 words in the Info tab</dd></div></dl></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

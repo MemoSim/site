@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Consumer choice and adoption — MemoSim library</title>
+<meta name="description" content="Each patch represents one consumer.">
+<link rel="canonical" href="https://memosim.com/library/consumer-choice-and-adoption.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Consumer choice and adoption — MemoSim library">
+<meta property="og:description" content="Each patch represents one consumer.">
+<meta property="og:url" content="https://memosim.com/library/consumer-choice-and-adoption.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../library/">Library</a><span>/</span><span>Economics and finance</span></p>
+  <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">Consumer choice and adoption</h1>
+  <p class="lede">Each patch represents one consumer.</p>
+  <div class="row mt2">
+    <a class="btn btn-primary" href="files/consumer-choice-and-adoption.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
+    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+  </div>
+  <div class="callout warn"><b>Read the assumptions first.</b> The model itself says it is illustrative and uncalibrated. Treat its output as a demonstration of a mechanism, not an estimate of a real system.</div>
+  <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">
+    <div class="article"><p>An <strong>illustrative, uncalibrated</strong> NetLogo Web model showing how a new product diffuses through a bounded population of consumers. It is a teaching tool, not a scientifically validated result.</p>
+<h3>Mechanism</h3>
+<p>Each <strong>patch</strong> represents one consumer. Every tick, each non-adopting consumer evaluates whether to adopt the new product based on three forces:</p>
+<p>1. <strong>Price sensitivity</strong> (0–1, drawn uniformly at setup): a lower value means the consumer is more willing to adopt at the current price. This creates a natural mix of early and late adopters. 2. <strong>Social influence</strong>: the consumer counts how many of their 8 neighbors have already adopted. If that number exceeds their personal <strong>social threshold</strong> (2–6, random at setup), the social pressure pushes them toward adoption. 3. <strong>Random noise</strong>: a small random term (±0.5 by default) makes the process stochastic, so runs differ slightly.</p>
+<p>The "pressure" to adopt is:</p>
+<p><code>`</code> pressure = (adopting-neighbors − social-threshold) + (1 − price-sensitivity) × 2 + noise <code>`</code></p>
+<p>If <code>pressure &gt; 0</code>, the consumer adopts. Once adopted, a consumer <strong>stays adopted</strong> (absorbing state), so the adoption rate is monotonically non-decreasing and the model converges to full adoption.</p>
+<h3>Controls</h3>
+<p>| Widget | Range | Default | Meaning | |---|---|---|---| | <strong>Noise level</strong> | 0–2 | 0.5 | Amplitude of the random term (±noise/2). Higher = more stochastic adoption. | | <strong>Social weight</strong> | 0–3 | 1 | Multiplier on the neighbor-count term. Higher = stronger word-of-mouth. | | <strong>Price weight</strong> | 0–3 | 2 | Multiplier on the price-sensitivity bonus. Higher = price matters more. |</p>
+<h3>Monitors and Plots</h3>
+<ul>
+<li><strong>Adoption rate (%)</strong> – fraction of the population that has adopted.</li>
+<li><strong>Adopted consumers</strong> – absolute count of adopting patches.</li>
+<li><strong>Diffusion curve</strong> – plots the adoption rate over time, producing the classic S-shaped (logistic) diffusion curve.</li>
+</ul>
+<h3>Assumptions and Limitations</h3>
+<ul>
+<li>The world is a 31×31 toroidal grid (961 consumers), a modest bounded population.</li>
+<li>Consumers are homogeneous in income, preferences, and product knowledge; only price sensitivity and social threshold vary.</li>
+<li>There is no word-of-mouth decay, no product quality, no price changes over time, and no churn (consumers never stop using the product).</li>
+<li>The model is <strong>illustrative and uncalibrated</strong>: parameters are not fitted to any real market data. It is intended to demonstrate the <em>mechanism</em> of diffusion, not to predict real adoption rates.</li>
+<li>The absorbing state (100% adoption) is reached in most runs; the clock keeps ticking after that so the model can run for at least 100 ticks.</li>
+</ul></div>
+    <div style="display:grid;gap:1rem;align-content:start"><dl class="kv "><div><dt>Field</dt><dd>Economics and finance</dd></div><div><dt>Model file</dt><dd><code>Consumer-choice-and-adoption-c53001e30206.nlogox</code> · 40 KB</dd></div><div><dt>Controls</dt><dd><code>noise-level</code>, <code>social-weight</code>, <code>price-weight</code></dd></div><div><dt>Reporters</dt><dd>none recorded</dd></div><div><dt>Procedures</dt><dd><code>setup</code>, <code>go</code></dd></div><div><dt>Experiment</dt><dd>none pinned in this file</dd></div><div><dt>Documentation</dt><dd>5/7 · 384 words in the Info tab</dd></div></dl></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

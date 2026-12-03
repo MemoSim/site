@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Workplace networks and collaboration — MemoSim library</title>
+<meta name="description" content="This is an illustrative, uncalibrated agent-based model.">
+<link rel="canonical" href="https://memosim.com/library/workplace-networks-and-collaboration.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Workplace networks and collaboration — MemoSim library">
+<meta property="og:description" content="This is an illustrative, uncalibrated agent-based model.">
+<meta property="og:url" content="https://memosim.com/library/workplace-networks-and-collaboration.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../library/">Library</a><span>/</span><span>Social sciences</span></p>
+  <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">Workplace networks and collaboration</h1>
+  <p class="lede">This is an illustrative, uncalibrated agent-based model.</p>
+  <div class="row mt2">
+    <a class="btn btn-primary" href="files/workplace-networks-and-collaboration.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
+    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+  </div>
+  <div class="callout warn"><b>Read the assumptions first.</b> The model itself says it is illustrative and uncalibrated. Treat its output as a demonstration of a mechanism, not an estimate of a real system.</div>
+  <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">
+    <div class="article"><p><strong>Category:</strong> Social Sciences</p>
+<p>This is an <strong>illustrative, uncalibrated</strong> agent-based model. It is a teaching tool for exploring how workplace collaboration networks form and how knowledge spreads through them. It is <strong>not</strong> a scientifically validated result and its numbers should not be taken as real-world estimates.</p>
+<h3>The mechanism</h3>
+<ul>
+<li>The world is a 32x32 grid divided into <strong>4 departments</strong> (shown as colored quadrants).</li>
+<li>A bounded population of <strong>employees</strong> (default 40) is placed randomly. Each employee has:</li>
+<p>- <code>skill</code> (0-10, fixed at creation) - <code>knowledge</code> (starts at 0, grows through collaboration) - <code>busy?</code> (whether they are mid-collaboration this tick)</p>
+<li><strong>Ties</strong> (undirected links) represent working relationships. A few are seeded at setup.</li>
+<li>Each tick, every free employee picks a partner to collaborate with:</li>
+<p>- With probability <code>homophily</code> they prefer a partner <strong>in the same department</strong> (homophily / "birds of a feather flock together"). - They pick the <strong>most skilled</strong> candidate in that pool.</p>
+<li>Collaboration:</li>
+<p>- Both employees gain knowledge. The gain is larger when their skills <strong>differ</strong> (a diversity bonus: <code>1 + |skill difference| / 10</code>). - A tie is created (or kept) between the two collaborators.</p>
+<li><strong>Tie formation:</strong> each tick, each employee forms a new random tie with probability <code>tie-probability</code>.</li>
+<li><strong>Tie decay:</strong> each tick, each tie has probability <code>tie-decay</code> of being dropped, but only if <strong>both</strong> endpoints have low knowledge (&lt; 3). Strong, productive ties are retained.</li>
+<li>After collaboration, everyone becomes free again and the tick advances.</li>
+</ul>
+<h3>Controls</h3>
+<p>| Control | Meaning | Units | |---|---|---| | <code>initial-employees</code> | Number of employees created at setup | count (10-80) | | <code>homophily</code> | Probability of preferring a same-department partner | % (0-100) | | <code>tie-probability</code> | Probability an employee forms a new random tie each tick | % (0-20) | | <code>tie-decay</code> | Probability a weak tie is dropped each tick | % (0-20) |</p>
+<h3>Monitors and plot</h3>
+<ul>
+<li><strong>Average knowledge</strong> – mean <code>knowledge</code> across all employees.</li>
+<li><strong>Average ties per employee</strong> – mean number of links per employee (network density proxy).</li>
+<li><strong>Collaboration events</strong> – cumulative count of collaborations.</li>
+<li><strong>Plot</strong> – average knowledge (blue) and average ties (red) over time.</li>
+</ul>
+<h3>Assumptions and limitations</h3>
+<ul>
+<li>Employees are identical except for a fixed skill; there is no turnover, hiring, firing, or promotion.</li>
+<li>Skill is static; only knowledge accumulates.</li>
+<li>Collaboration is instantaneous and always beneficial (no cost, no conflict).</li>
+<li>Department is a fixed spatial quadrant; employees do not move.</li>
+<li>Tie decay only removes "weak" ties (both endpoints low knowledge); this is a simplification.</li>
+<li>The model is small (&lt;= 80 agents) and runs for a few hundred ticks; it is meant for qualitative exploration, not quantitative prediction.</li>
+<li>No calibration to any real organization was performed.</li>
+</ul>
+<h3>How to use</h3>
+<p>1. Press <strong>Setup</strong> to clear the world and create employees and seed ties. 2. Press <strong>Go</strong> to run the simulation continuously. 3. Adjust the sliders between runs (or while running) to see how homophily and tie dynamics change knowledge spread and network structure. 4. Watch the plot: high homophily tends to create dense within-department clusters; low homophily produces a more mixed network.</p></div>
+    <div style="display:grid;gap:1rem;align-content:start"><dl class="kv "><div><dt>Field</dt><dd>Social sciences</dd></div><div><dt>Model file</dt><dd><code>Workplace-networks-and-collaboration-1f908e366247.nlogox</code> · 42 KB</dd></div><div><dt>Controls</dt><dd><code>initial-employees</code>, <code>homophily</code>, <code>tie-probability</code>, <code>tie-decay</code></dd></div><div><dt>Reporters</dt><dd><code>find-partner</code>, <code>avg-bridges</code>, <code>avg-knowledge</code></dd></div><div><dt>Procedures</dt><dd><code>setup</code>, <code>go</code>, <code>find-partner</code>, <code>do-collaboration</code>, <code>avg-bridges</code>, <code>avg-knowledge</code></dd></div><div><dt>Experiment</dt><dd>none pinned in this file</dd></div><div><dt>Documentation</dt><dd>4/7 · 474 words in the Info tab</dd></div></dl></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Keys, cost and privacy — MemoSim</title>
+<meta name="description" content="No account, no MemoSim server, keys stored locally. Where prompts go, what a build costs, and how to use a local model.">
+<link rel="canonical" href="https://memosim.com/keys.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Keys, cost and privacy — MemoSim">
+<meta property="og:description" content="No account, no MemoSim server, keys stored locally. Where prompts go, what a build costs, and how to use a local model.">
+<meta property="og:url" content="https://memosim.com/keys.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/touch-icon.png">
+<link rel="stylesheet" href="assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="library/">Library</a><a href="memos/">Memos</a><a href="docs.html">Docs</a><a href="research.html">Research</a><a href="work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <span class="eyebrow">Keys, cost and privacy</span>
+  <h1 style="margin:.5rem 0 .9rem;font-size:clamp(2rem,4vw,2.75rem)">Your key, your provider, your data</h1>
+  <p class="lede">MemoSim has no account and no server of its own. The assistant talks to the endpoint you
+  configure, from your machine. Everything else in the app works with no network at all.</p>
+  <div class="grid g2 mt3" style="align-items:start">
+    <dl class="kv "><div><dt>Account</dt><dd>None. There is nothing to sign in to.</dd></div><div><dt>Telemetry</dt><dd>None in the app. Site analytics are privacy-friendly and aggregate.</dd></div><div><dt>Keys</dt><dd>Stored under your user profile in the app's settings database.</dd></div><div><dt>Prompts</dt><dd>Sent to the provider you configure, and to no one else.</dd></div><div><dt>Local models</dt><dd>Any OpenAI-compatible local server works: Ollama, LM Studio, llama.cpp.</dd></div><div><dt>Works offline</dt><dd>Yes, except the assistant. Models, runs, sweeps and the manual are local.</dd></div></dl>
+    <div class="article" style="gap:.7rem">
+      <h3>What leaves the machine</h3>
+      <p>The prompt, the files the assistant reads at that step, and the tool results it needs. Nothing else.
+      There is no MemoSim relay: the request goes from your install to your provider's endpoint.</p>
+      <h3>What stays</h3>
+      <p>Projects, the chat database, settings, API keys, model history and every experiment table. All of it is
+      under your user profile, so a backup is a folder copy.</p>
+      <p class="note">If your institution runs its own gateway, point MemoSim at it. That is the intended way to
+      use this in a hospital or a university — and the reason the endpoint is a setting rather than a fixed URL.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="band band-surface"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">Cost</span><h2>What a model build costs</h2><p class="lede">We will not quote a number we have not measured on your provider. The app's work log shows the tokens each turn, and this form does the arithmetic with your own rates.</p></div>
+  <form class="card" data-calc style="max-width:760px" onsubmit="return false">
+    <div class="grid g2" style="gap:.8rem">
+      <label style="display:grid;gap:.3rem;font-size:.875rem;color:var(--muted)">Input tokens for one build
+        <input name="tokensIn" type="number" min="0" step="1000" value="40000" style="font:inherit;padding:.45rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)"></label>
+      <label style="display:grid;gap:.3rem;font-size:.875rem;color:var(--muted)">Output tokens for one build
+        <input name="tokensOut" type="number" min="0" step="1000" value="8000" style="font:inherit;padding:.45rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)"></label>
+      <label style="display:grid;gap:.3rem;font-size:.875rem;color:var(--muted)">Your input rate, $ per million tokens
+        <input name="rateIn" type="number" min="0" step="0.01" value="0.15" style="font:inherit;padding:.45rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)"></label>
+      <label style="display:grid;gap:.3rem;font-size:.875rem;color:var(--muted)">Your output rate, $ per million tokens
+        <input name="rateOut" type="number" min="0" step="0.01" value="0.60" style="font:inherit;padding:.45rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)"></label>
+    </div>
+    <div class="row-between mt2" style="border-top:1px solid var(--line);padding-top:.8rem">
+      <span class="label">Estimated cost of one build</span>
+      <span class="mono" style="font-size:1.5rem;font-weight:500" data-calc-out>—</span>
+    </div>
+    <p class="note mt1">The token figures are placeholders you should replace with the numbers from your own
+    work log; the rates are placeholders too. This page deliberately carries no price list: provider prices
+    change and regional access differs.</p>
+  </form>
+  <p class="note mt3">Cheaper by design: a local model costs nothing per token, a reasoning model spends its
+  output budget on thinking, and none of it is billed by us. If your provider charges for cached input, the
+  work log's token counts are what you reconcile against.</p>
+</div></div>
+
+<section class="band"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">Diagnostics</span><h2>When the endpoint is the problem</h2></div>
+  <div class="tablewrap"><table class=""><thead><tr><th class="">Symptom</th><th class="">Likely cause</th><th class="">Check</th></tr></thead><tbody><tr><td class="">Rejected key</td><td class="">Wrong key, wrong project, or a key not enabled for the model.</td><td class="">Connection diagnostics → live test.</td></tr><tr><td class="">Wrong URL</td><td class="">The base path lacks <code>/v1</code>, or points at a chat UI.</td><td class="">The endpoint field wants the API base, not the web page.</td></tr><tr><td class="">Unsupported model</td><td class="">The model name is not served at that endpoint.</td><td class="">Ask the endpoint for its model list; the app shows it in diagnostics.</td></tr><tr><td class="">Rate limit</td><td class="">Concurrent runs from a shared key.</td><td class="">The app retries; long sweeps should use a key with headroom.</td></tr><tr><td class="">Context overflow</td><td class="">A very large model plus a long chat.</td><td class="">The app shortens the older part of the chat and retries once.</td></tr></tbody></table></div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="download.html">Download 1.1.4</a></li>
+          <li><a href="library/">Library</a></li>
+          <li><a href="memos/">Memos</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="research.html">Reproducibility and citation</a></li>
+          <li><a href="keys.html">Keys, cost and privacy</a></li>
+          <li><a href="netlogo.html">NetLogo and credits</a></li>
+          <li><a href="netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+
+</body>
+</html>

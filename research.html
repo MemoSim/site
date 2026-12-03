@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Research — reproducibility, citation, ODD</title>
+<meta name="description" content="What MemoSim pins, what it does not, how to cite it, an ODD template, methods text and the published runs behind the Memos.">
+<link rel="canonical" href="https://memosim.com/research.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Research — reproducibility, citation, ODD">
+<meta property="og:description" content="What MemoSim pins, what it does not, how to cite it, an ODD template, methods text and the published runs behind the Memos.">
+<meta property="og:url" content="https://memosim.com/research.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/touch-icon.png">
+<link rel="stylesheet" href="assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="library/">Library</a><a href="memos/">Memos</a><a href="docs.html">Docs</a><a href="research.html" aria-current="page">Research</a><a href="work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <span class="eyebrow">Research</span>
+  <h1 style="margin:.5rem 0 .9rem;font-size:clamp(2rem,4vw,2.75rem)">Reproducible, and honest about where it stops</h1>
+  <p class="lede">A claim about reproducibility is easy to make and easy to check. Here is what is pinned, what
+  is not, and what to write in a methods section.</p>
+  <div class="grid g2 mt3" style="align-items:start">
+    <div class="card"><span class="kicker">Pinned</span><h3>What you can defend to a reviewer</h3>
+      <ul class="clean">
+        <li>The model file, including its code, widgets and world.</li>
+        <li>The experiment definition: parameters, repetitions, time limit, recorded reporters.</li>
+        <li>The version history, with one-click restore of any earlier version.</li>
+        <li>The results table and the exact command that produced it.</li>
+      </ul></div>
+    <div class="card"><span class="kicker">Not pinned</span><h3>What the assistant cannot promise</h3>
+      <ul class="clean">
+        <li>The AI step is not reproducible: the same prompt can produce a different plan and different code.
+        Version the result, not the conversation.</li>
+        <li>These models fix no random seed, so a re-run gives the same distribution, not the same digits.</li>
+        <li>The assistant does not validate results. It measures; you interpret.</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<div id="cite" class="band band-surface"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">Citation</span><h2>Cite the release, not the chat</h2><p class="lede">Until a DOI exists, cite the version tag and the URL. We will not print a DOI that does not resolve.</p></div>
+  <div class="grid g2" style="align-items:start;gap:1.6rem">
+    <div class="card"><span class="kicker">BibTeX</span>
+      <pre class="code" id="bib">@software{memosim2026,
+  title  = {MemoSim: an agent-based modeling studio},
+  author = {Jalalimanesh, Ammar},
+  year   = {2026},
+  note   = {Version 1.1.4},
+  url    = {https://memosim.com},
+  license = {GPL-2.0-or-later}
+}</pre>
+      <p class="row mt1"><button class="btn btn-ghost btn-sm" type="button" data-copy="#bib">Copy</button>
+      <a class="btn btn-ghost btn-sm" href="assets/CITATION.cff">CITATION.cff</a>
+      <a class="btn btn-ghost btn-sm" href="assets/memosim.bib">.bib</a></p>
+    </div>
+    <div class="card"><span class="kicker">On the record</span><h3>Version 1.1.4</h3>
+      <p>Released 22 November 2026. Source archive, SHA-256 and corresponding source are attached to the tag.</p>
+      <p class="mono" style="font-size:.72rem;word-break:break-all">sha256 66ff773d6a110fd874d8a19bf1e6e2159c0ddebc93b5f194e71979654d0843a0</p>
+      <p><a href="https://github.com/MemoSim/app/releases/tag/v1.1.4">Release 1.1.4 on GitHub →</a></p>
+      <p class="note">A Zenodo DOI per release is the next step. When it resolves, it will be printed here and
+      in CITATION.cff.</p></div>
+  </div>
+  <h3 class="mt4">Methods text you can adapt</h3>
+  <div class="card">
+    <p style="max-width:70ch">"The model was built in MemoSim 1.1.4 (an agent-based modeling studio built on
+    the NetLogo 7 engine) and is provided as Supplementary File 1. The model is described following the ODD
+    protocol below. The experiment sweeps [parameter] over [values] with [n] repetitions of [ticks] ticks each;
+    the results table and the model file are archived with the paper. The assistant was used to draft the model
+    and its experiment; every change was reviewed and approved by the authors, and the reviewed version is the
+    one archived."</p>
+    <p class="note">That last sentence is the one reviewers ask for. Keep it, even when the assistant did most
+    of the typing.</p>
+  </div>
+</div></div>
+
+<div id="odd" class="band"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">ODD</span><h2>An ODD description template</h2><p class="lede">Overview, Design concepts, Details. Fill it in, paste it into the supplementary material, and a reviewer can rebuild the model without opening it.</p></div>
+  <div class="tablewrap"><table class=""><thead><tr><th class="">Section</th><th class="">What to write</th><th class="">Where it comes from in MemoSim</th></tr></thead><tbody><tr><td class="">Purpose</td><td class="">The question and the claim under test, in one sentence.</td><td class="">The plan card's first line; the model's Info tab.</td></tr><tr><td class="">Entities and scales</td><td class="">Agents, their attributes, the environment, spatial and temporal resolution.</td><td class="">Agents, the world settings, the tick.</td></tr><tr><td class="">Process overview</td><td class="">What happens in one tick, in order.</td><td class="">The <code>go</code> procedure.</td></tr><tr><td class="">Design concepts</td><td class="">Emergence, interaction, stochasticity, observation.</td><td class="">Rules, the noise term, the reporters.</td></tr><tr><td class="">Initialisation</td><td class="">Starting population, distribution, and what is random about it.</td><td class=""><code>setup</code>, and whether a seed is fixed.</td></tr><tr><td class="">Input data</td><td class="">Any parameters taken from literature, with the citation, or marked assumed.</td><td class="">The parameter table and its source column.</td></tr><tr><td class="">Submodels</td><td class="">Each rule, its equation or procedure, and its parameters.</td><td class="">One row per procedure.</td></tr><tr><td class="">Observation</td><td class="">What was recorded, at what interval, and over how many runs.</td><td class="">The experiment definition and the CSV.</td></tr></tbody></table></div>
+  <p class="note mt2">The library models carry their own Info tabs in this shape, and every Memo is written to
+  fill this template. Where a field is empty, write "assumed" — reviewers trust that more than a silence.</p>
+</div></div>
+
+<div class="band band-surface"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">Published runs</span><h2>The archive behind the Memos</h2><p class="lede">Every figure on this site traces to one of these files.</p></div>
+  <div class="tablewrap"><table class=""><thead><tr><th class="">Memo</th><th class="">Swept</th><th class="num">Runs</th><th class="num">Reps each</th><th class="num">Ticks</th><th class="">Raw table</th></tr></thead><tbody><tr><td class="">segregation</td><td class="">min-fraction · 8 values</td><td class="num">96</td><td class="num">12</td><td class="num">150</td><td class=""><a href="data/memo-01-runs.csv">CSV</a></td></tr><tr><td class="">polarization</td><td class="">noise · 6 values</td><td class="num">120</td><td class="num">20</td><td class="num">300</td><td class=""><a href="data/memo-02-runs.csv">CSV</a></td></tr><tr><td class="">rumor-debunk</td><td class="">debunk-rate · 6 values</td><td class="num">120</td><td class="num">20</td><td class="num">400</td><td class=""><a href="data/memo-03-runs.csv">CSV</a></td></tr></tbody></table></div>
+  <p class="note mt2">Engine: MemoSim 1.1.4, NetLogo 7.1.0-alpha1, headless, macOS on Apple silicon, 2
+  December 2026. No seed is fixed, so a repetition reproduces the distribution and not the digits; each table
+  reports one standard deviation across repetitions.</p>
+</div></div>
+
+<section class="band"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">Teaching</span><h2>For a course, a lab, or a supervisor onboarding a student</h2></div>
+  <div class="grid g3">
+    <article class="card "><span class="kicker">Seminar</span><h3>Read the plan before the code</h3><p>Students see agents, rules, measures and assumptions in plain language before they see NetLogo. The gate makes the model argue its case.</p></article>
+    <article class="card "><span class="kicker">Course</span><h3>One model per session</h3><p>62 models across four fields, each with its question and limits in the Info tab. Segregation, rumour diffusion and vaccination are the three that run in a single session.</p></article>
+    <article class="card "><span class="kicker">Lab</span><h3>Offline by default</h3><p>The manual, the dictionary and the models are local files. A computer lab with no internet still works, and nothing is sent anywhere.</p></article>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="download.html">Download 1.1.4</a></li>
+          <li><a href="library/">Library</a></li>
+          <li><a href="memos/">Memos</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="research.html">Reproducibility and citation</a></li>
+          <li><a href="keys.html">Keys, cost and privacy</a></li>
+          <li><a href="netlogo.html">NetLogo and credits</a></li>
+          <li><a href="netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How much debunking is enough? — MemoSim Memo</title>
+<meta name="description" content="Belief falls from 95% with no debunking to 5% at a rate of 0.1, then stops improving. At the highest rate, more people never hear either message.">
+<link rel="canonical" href="https://memosim.com/memos/03-rumor-debunk.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="How much debunking is enough? — MemoSim Memo">
+<meta property="og:description" content="Belief falls from 95% with no debunking to 5% at a rate of 0.1, then stops improving. At the highest rate, more people never hear either message.">
+<meta property="og:url" content="https://memosim.com/memos/03-rumor-debunk.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/">Library</a><a href="../memos/" aria-current="page">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../memos/">Memos</a><span>/</span><span>Memo 03 · Social sciences · 120 runs</span></p>
+  <h1 style="margin:.6rem 0 .8rem;font-size:clamp(1.9rem,3.6vw,2.6rem);max-width:24ch">How much debunking is enough?</h1>
+  <p class="lede">Belief falls from 95% with no debunking to 5% at a rate of 0.1, then stops improving. At the highest rate, more people never hear either message.</p>
+  <div class="article mt3">
+<p><b>The claim under test.</b> Debunking reduces belief in a false rumour, and more debunking reduces it
+further. Both halves sound obvious. The second half is the one to check.</p>
+
+<h2>The model</h2>
+<p>300 people on a wrapping grid, each with an unmodelled susceptibility. Three states: unaware, believes,
+has seen a debunk. Spread happens within radius 3; conversion probability rises with exposure and falls with
+skepticism. Debunkers convert believers at a rate set by the slider. Two debunkers are seeded at the start, so
+the counter-message exists even when its rate is zero.</p>
+
+<h2>The experiment</h2>
+<p>Six values of <code>debunk-rate</code> (0, 0.02, 0.05, 0.1, 0.2, 0.4), with population 300, spread-rate 0.2,
+skepticism-resist 0.5, 20 repetitions, 400 ticks, run headless in MemoSim 1.1.4. The reported figures are the
+share of the population in each state at the last recorded tick.</p>
+
+<figure class="figure"><div class="figure-bar"><span class="dot"></span>figure</div><div class="figure-body"><svg viewBox="0 0 680 300" width="100%" role="img" aria-label="share of the 300 agents, % by debunk-rate — the slider as set in each sweep step" font-family="Plex Mono, monospace" font-size="10"><line x1="52" x2="666" y1="248.0" y2="248.0" stroke="#D9D5C8"/><text x="44" y="251.0" text-anchor="end" fill="#4F6672">0%</text><line x1="52" x2="666" y1="190.5" y2="190.5" stroke="#D9D5C8"/><text x="44" y="193.5" text-anchor="end" fill="#4F6672">25%</text><line x1="52" x2="666" y1="133.0" y2="133.0" stroke="#D9D5C8"/><text x="44" y="136.0" text-anchor="end" fill="#4F6672">50%</text><line x1="52" x2="666" y1="75.5" y2="75.5" stroke="#D9D5C8"/><text x="44" y="78.5" text-anchor="end" fill="#4F6672">75%</text><line x1="52" x2="666" y1="18.0" y2="18.0" stroke="#D9D5C8"/><text x="44" y="21.0" text-anchor="end" fill="#4F6672">100%</text><rect x="71.4" y="30.2" width="27.3" height="217.8" fill="#F4BE69"/><line x1="85.1" x2="85.1" y1="19.6" y2="40.7" stroke="#102C3A" stroke-width="1"/><line x1="82.1" x2="88.1" y1="19.6" y2="19.6" stroke="#102C3A"/><line x1="82.1" x2="88.1" y1="40.7" y2="40.7" stroke="#102C3A"/><rect x="103.2" y="246.5" width="27.3" height="1.5" fill="#60E0C3"/><text x="103.2" y="264" text-anchor="middle" fill="#4F6672">0</text><rect x="173.8" y="98.0" width="27.3" height="150.0" fill="#F4BE69"/><line x1="187.4" x2="187.4" y1="64.5" y2="131.5" stroke="#102C3A" stroke-width="1"/><line x1="184.4" x2="190.4" y1="64.5" y2="64.5" stroke="#102C3A"/><line x1="184.4" x2="190.4" y1="131.5" y2="131.5" stroke="#102C3A"/><rect x="205.5" y="179.1" width="27.3" height="68.9" fill="#60E0C3"/><line x1="219.1" x2="219.1" y1="147.6" y2="210.6" stroke="#102C3A" stroke-width="1"/><line x1="216.1" x2="222.1" y1="147.6" y2="147.6" stroke="#102C3A"/><line x1="216.1" x2="222.1" y1="210.6" y2="210.6" stroke="#102C3A"/><text x="205.5" y="264" text-anchor="middle" fill="#4F6672">0.02</text><rect x="276.1" y="192.8" width="27.3" height="55.2" fill="#F4BE69"/><line x1="289.8" x2="289.8" y1="153.8" y2="231.8" stroke="#102C3A" stroke-width="1"/><line x1="286.8" x2="292.8" y1="153.8" y2="153.8" stroke="#102C3A"/><line x1="286.8" x2="292.8" y1="231.8" y2="231.8" stroke="#102C3A"/><rect x="307.8" y="80.2" width="27.3" height="167.8" fill="#60E0C3"/><line x1="321.5" x2="321.5" y1="42.2" y2="118.2" stroke="#102C3A" stroke-width="1"/><line x1="318.5" x2="324.5" y1="42.2" y2="42.2" stroke="#102C3A"/><line x1="318.5" x2="324.5" y1="118.2" y2="118.2" stroke="#102C3A"/><text x="307.8" y="264" text-anchor="middle" fill="#4F6672">0.05</text><rect x="378.4" y="235.7" width="27.3" height="12.3" fill="#F4BE69"/><line x1="392.1" x2="392.1" y1="186.7" y2="248.0" stroke="#102C3A" stroke-width="1"/><line x1="389.1" x2="395.1" y1="186.7" y2="186.7" stroke="#102C3A"/><line x1="389.1" x2="395.1" y1="248.0" y2="248.0" stroke="#102C3A"/><rect x="410.2" y="43.1" width="27.3" height="204.9" fill="#60E0C3"/><line x1="423.8" x2="423.8" y1="18.0" y2="90.5" stroke="#102C3A" stroke-width="1"/><line x1="420.8" x2="426.8" y1="18.0" y2="18.0" stroke="#102C3A"/><line x1="420.8" x2="426.8" y1="90.5" y2="90.5" stroke="#102C3A"/><text x="410.2" y="264" text-anchor="middle" fill="#4F6672">0.1</text><rect x="480.8" y="247.8" width="27.3" height="0.2" fill="#F4BE69"/><line x1="494.4" x2="494.4" y1="247.2" y2="248.0" stroke="#102C3A" stroke-width="1"/><line x1="491.4" x2="497.4" y1="247.2" y2="247.2" stroke="#102C3A"/><line x1="491.4" x2="497.4" y1="248.0" y2="248.0" stroke="#102C3A"/><rect x="512.5" y="33.6" width="27.3" height="214.4" fill="#60E0C3"/><line x1="526.1" x2="526.1" y1="19.3" y2="47.9" stroke="#102C3A" stroke-width="1"/><line x1="523.1" x2="529.1" y1="19.3" y2="19.3" stroke="#102C3A"/><line x1="523.1" x2="529.1" y1="47.9" y2="47.9" stroke="#102C3A"/><text x="512.5" y="264" text-anchor="middle" fill="#4F6672">0.2</text><rect x="583.1" y="245.7" width="27.3" height="2.3" fill="#F4BE69"/><line x1="596.8" x2="596.8" y1="238.7" y2="248.0" stroke="#102C3A" stroke-width="1"/><line x1="593.8" x2="599.8" y1="238.7" y2="238.7" stroke="#102C3A"/><line x1="593.8" x2="599.8" y1="248.0" y2="248.0" stroke="#102C3A"/><rect x="614.8" y="43.1" width="27.3" height="204.9" fill="#60E0C3"/><line x1="628.5" x2="628.5" y1="26.9" y2="59.4" stroke="#102C3A" stroke-width="1"/><line x1="625.5" x2="631.5" y1="26.9" y2="26.9" stroke="#102C3A"/><line x1="625.5" x2="631.5" y1="59.4" y2="59.4" stroke="#102C3A"/><text x="614.8" y="264" text-anchor="middle" fill="#4F6672">0.4</text><line x1="52" x2="666" y1="248" y2="248" stroke="#102C3A"/><text x="359.0" y="294" text-anchor="middle" fill="#102C3A">debunk-rate — the slider as set in each sweep step</text><text transform="translate(12 133.0) rotate(-90)" text-anchor="middle" fill="#102C3A">share of the 300 agents, %</text><rect x="56" y="4" width="9" height="9" fill="#F4BE69"/><text x="70" y="12" fill="#102C3A">believes the rumour</text><rect x="206" y="4" width="9" height="9" fill="#60E0C3"/><text x="220" y="12" fill="#102C3A">has seen a debunk</text></svg></div><figcaption>Fig. 1 — Belief and debunking at the end of 400 ticks. Bars are means of 20 repetitions; whiskers are one standard deviation.</figcaption></figure>
+
+<div class="tablewrap"><table class=""><thead><tr><th class="num">debunk-rate</th><th class="num">believes (mean)</th><th class="num">s.d.</th><th class="num">median</th><th class="num">worst run</th></tr></thead><tbody><tr><td class="num">0</td><td class="num">94.7%</td><td class="num">± 4.6</td><td class="num">96.2%</td><td class="num">99%</td></tr><tr><td class="num">0.02</td><td class="num">65.2%</td><td class="num">± 14.6</td><td class="num">63.8%</td><td class="num">90%</td></tr><tr><td class="num">0.05</td><td class="num">24.0%</td><td class="num">± 17.0</td><td class="num">23.2%</td><td class="num">63%</td></tr><tr><td class="num">0.1</td><td class="num">5.4%</td><td class="num">± 21.3</td><td class="num">0.0%</td><td class="num">98%</td></tr><tr><td class="num">0.2</td><td class="num">0.1%</td><td class="num">± 0.3</td><td class="num">0.0%</td><td class="num">1%</td></tr><tr><td class="num">0.4</td><td class="num">1.0%</td><td class="num">± 3.1</td><td class="num">0.0%</td><td class="num">12%</td></tr></tbody></table></div>
+
+<h2>What the runs show</h2>
+<ol class="findings">
+  <li><b>Debunking works, up to a point.</b> Belief falls from 95% with a rate of zero to
+  24% at 0.05 and 5.4% at 0.1. At zero rate, only the two seeded debunkers
+  ever convert anyone.</li>
+  <li><b>Past 0.1 it stops helping.</b> 0.2 and 0.4 sit at 0.1% and 1.0% — inside one
+  standard deviation of each other. A campaign four times stronger buys nothing measurable.</li>
+  <li><b>At 0.1 the average hides two worlds.</b> The mean is 5.4% with a standard deviation of
+  21: 17 of 20 runs end below 1% belief and 1 end above 10%, with a
+  worst run at 98%. Reporting only the mean here would be misleading.</li>
+  <li><b>Faster debunking can strand people.</b> At 0.4 the share who never hear either message rises to
+  9.9%: when believers are converted too quickly, the rumour stops travelling and never reaches
+  the periphery.</li>
+</ol>
+
+<h2>What it does not show</h2>
+<ul>
+  <li><b>No calibration to any real rumour.</b> 300 agents, radius 3, three states. The numbers are about this
+  mechanism, not about any campaign.</li>
+  <li><b>No timing analysis.</b> We swept strength, not schedule; the model has no memory of when a debunk
+  arrived.</li>
+  <li><b>Unaware is not a success state.</b> "Never heard it" and "stopped believing it" are different
+  outcomes, and this model is the reason our research page asks for both to be reported.</li>
+</ul>
+
+<h2>Why we published it</h2>
+<p>Because the non-monotone result is the useful one. A team deciding how much to invest in counter-messaging
+needs to know where the curve flattens, and needs to see the split behind the mean. The <a href="files/03-rumor-debunk-files.zip">CSV
+that ships with the Memo</a> lets them check both.</p>
+</div>
+  <div class="grid g2 mt4" style="align-items:start;gap:2rem">
+    <div class="card"><span class="kicker">Files</span><h3>Reproduce it</h3>
+<ul class="clean">
+  <li><a href="files/03-rumor-debunk-files.zip">All six model files, the CSV and a README (.zip)</a></li>
+  <li><a href="files/03-rumor-debunk-0p1.nlogox">The 0.1 model on its own (.nlogox)</a></li>
+  <li><a href="../data/memo-03-runs.csv">The raw results (120 rows, CSV)</a></li>
+</ul>
+<pre class="code mt2">java -cp '*' org.nlogo.headless.Main \
+  --model 03-rumor-debunk-0p1.nlogox \
+  --experiment debunk-rate-sweep --table -</pre></div>
+    <div class="card"><span class="kicker">Cite this Memo</span><h3>Citation</h3><p class="mono" style="font-size:.8rem">MemoSim (2026). Memo 03 — How much debunking is enough? memosim.com/memos/03-rumor-debunk</p>
+    <p class="note">Method notes and the ODD description for the model are on the <a href="../research.html">research page</a>.</p></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

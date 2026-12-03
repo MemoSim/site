@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Citation metadata for MemoSim. A DOI per release is not yet minted; cite the version tag."
+title: "MemoSim: an agent-based modeling studio"
+abstract: >-
+  A free, open-source agent-based modeling studio built on the NetLogo 7 engine.
+  A model is proposed as a plan, approved, built, pinned and run, with every change logged.
+  This is an independent project, not affiliated with or endorsed by the NetLogo project.
+authors:
+  - family-names: "Jalalimanesh"
+    given-names: "Ammar"
+type: software
+license: GPL-2.0-or-later
+repository-code: "https://github.com/MemoSim/app"
+url: "https://memosim.com"
+version: "1.1.4"
+date-released: "2026-11-22"
+keywords:
+  - agent-based modeling
+  - simulation
+  - NetLogo
+  - reproducibility

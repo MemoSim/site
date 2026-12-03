@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Emergency department congestion — MemoSim library</title>
+<meta name="description" content="Arrivals: each tick, a new patient arrives with probability arrival-rate (percent per tick).">
+<link rel="canonical" href="https://memosim.com/library/emergency-department-congestion.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Emergency department congestion — MemoSim library">
+<meta property="og:description" content="Arrivals: each tick, a new patient arrives with probability arrival-rate (percent per tick).">
+<meta property="og:url" content="https://memosim.com/library/emergency-department-congestion.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../library/">Library</a><span>/</span><span>Health and life sciences</span></p>
+  <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">Emergency department congestion</h1>
+  <p class="lede">Arrivals: each tick, a new patient arrives with probability arrival-rate (percent per tick).</p>
+  <div class="row mt2">
+    <a class="btn btn-primary" href="files/emergency-department-congestion.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
+    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+  </div>
+  <div class="callout warn"><b>Read the assumptions first.</b> The model itself says it is illustrative and uncalibrated. Treat its output as a demonstration of a mechanism, not an estimate of a real system.</div>
+  <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">
+    <div class="article"><p>An <strong>illustrative, uncalibrated</strong> agent-based model of how patients flow through an emergency department (ED) and how congestion builds when demand exceeds bed capacity.</p>
+<h3>Mechanism</h3>
+<ul>
+<li><strong>Arrivals:</strong> each tick, a new patient arrives with probability <code>arrival-rate</code> (percent per tick).</li>
+<li><strong>Triage:</strong> arriving patients stand in the triage strip (bottom) and, each tick, get a severity (1 mild, 2 moderate, 3 critical) with probability <code>triage-speed</code>. Severity shares are set by <code>mild-share</code> and <code>moderate-share</code> (the remainder is critical).</li>
+<li><strong>Waiting:</strong> triaged patients move to the waiting area (middle). They queue until a bed frees up; the longest-waiting patient is admitted first.</li>
+<li><strong>Treatment:</strong> a patient in a bed (top strip) is treated for a severity-dependent number of ticks (10 / 20 / 35), then leaves the ED.</li>
+<li><strong>Congestion:</strong> with 6 beds, if arrivals outpace treatment, the waiting queue grows and average time in the ED rises — the classic bottleneck behaviour of a real ED.</li>
+</ul>
+<h3>Controls</h3>
+<ul>
+<li><strong>arrival-rate</strong> (1–30 %/tick): how busy the ED is.</li>
+<li><strong>triage-speed</strong> (10–100 %/tick): how quickly triage clears.</li>
+<li><strong>mild-share / moderate-share</strong> (0–100 %): mix of severities; critical share = 100 − mild − moderate.</li>
+</ul>
+<h3>Monitors &amp; plot</h3>
+<ul>
+<li>Patients currently in the ED, bed occupancy %, average time in ED (ticks), and a time-series plot of both.</li>
+</ul>
+<h3>Units</h3>
+<p>Time is in ticks; rates are percentages per tick.</p>
+<h3>Assumptions &amp; limitations</h3>
+<ul>
+<li>Fixed 6 beds, single queue, first-come-first-served admission.</li>
+<li>No staff fatigue, no patient deterioration, no transfers, no capacity limits on the waiting area.</li>
+<li>Treatment times are fixed per severity, not drawn from a distribution.</li>
+<li>The model is <strong>illustrative only</strong> — it is not calibrated to any real hospital and its numbers should not be interpreted as scientific results.</li>
+</ul></div>
+    <div style="display:grid;gap:1rem;align-content:start"><dl class="kv "><div><dt>Field</dt><dd>Health and life sciences</dd></div><div><dt>Model file</dt><dd><code>Emergency-department-congestion-c3090f9ca67f.nlogox</code> · 41 KB</dd></div><div><dt>Controls</dt><dd><code>arrival-rate</code>, <code>triage-speed</code>, <code>mild-share</code>, <code>moderate-share</code></dd></div><div><dt>Reporters</dt><dd><code>pick-severity</code>, <code>treatment-time-for</code>, <code>color-for-severity</code>, <code>avg-wait</code>, <code>occupancy</code></dd></div><div><dt>Procedures</dt><dd><code>setup</code>, <code>go</code>, <code>spawn-patient</code>, <code>pick-severity</code>, <code>treatment-time-for</code>, <code>color-for-severity</code>, <code>move-to-waiting-area</code>, <code>move-to-bed</code>, <code>avg-wait</code>, <code>occupancy</code></dd></div><div><dt>Experiment</dt><dd>none pinned in this file</dd></div><div><dt>Documentation</dt><dd>5/7 · 278 words in the Info tab</dd></div></dl></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

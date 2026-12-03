@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MemoSim — describe the system, get a model you can defend</title>
+<meta name="description" content="A free, open-source agent-based modeling studio built on NetLogo 7. Describe the mechanism, approve the plan, run the experiment, keep the record.">
+<link rel="canonical" href="https://memosim.com/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="MemoSim — describe the system, get a model you can defend">
+<meta property="og:description" content="A free, open-source agent-based modeling studio built on NetLogo 7. Describe the mechanism, approve the plan, run the experiment, keep the record.">
+<meta property="og:url" content="https://memosim.com/index.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/touch-icon.png">
+<link rel="stylesheet" href="assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="library/">Library</a><a href="memos/">Memos</a><a href="docs.html">Docs</a><a href="research.html">Research</a><a href="work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero-x"><div class="wrap"><div class="hero-grid">
+  <div class="hero-copy">
+    <span class="eyebrow eyebrow-plain">Free and open source · macOS and Windows</span>
+    <h1>Describe the system.<br>Get a model<br>you can <em>defend.</em></h1>
+    <p class="hero-lede">MemoSim is an agent-based modeling studio. Say what you want to understand; the
+    assistant answers with a plan; you approve it; it builds the model and runs the experiment — and keeps a
+    record of every change.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://github.com/MemoSim/app/releases/download/v1.1.4/MemoSim-1.1.4-macOS.dmg" data-dl-primary data-dl="mac"><span data-dl-label>Download for macOS</span></a>
+      <a class="btn btn-ghost" href="#live">See it running</a>
+    </div>
+    <p class="hero-note"><b>Free, GPL-2.0-or-later, no account.</b> 62 starter models, an offline manual and your
+    own AI provider.</p>
+    <p class="hero-note" style="margin-top:.35rem"><a href="download.html" data-dl-hint>macOS build · 368.8 MB · all downloads</a></p>
+  </div>
+  <div class="hero-art" id="live">
+    <figure class="figure"><div class="figure-bar"><span class="dot"></span>Segregation model — live<span class="badge">live</span></div><div class="figure-body"><div class="sim" data-schelling>
+  <canvas width="960" height="540" aria-label="Grid of agents that move until a share of their neighbours share their group"></canvas>
+  <div class="sim-controls">
+    <label for="thr-a">similar-neighbour threshold
+      <span class="sim-row"><input id="thr-a" data-threshold type="range" min="0" max="80" step="5" value="30">
+      <output data-threshold-out>30%</output></span>
+    </label>
+    <div class="sim-btns">
+      <button type="button" data-run>Pause</button>
+      <button type="button" data-reset>New population</button>
+    </div>
+  </div>
+  <div class="sim-readout">
+    <span class="legend"><i style="background:#60E0C3"></i>group A <i class="sq" style="background:#F4BE69"></i>group B <i class="sq" style="background:#17384A;box-shadow:inset 0 0 0 1px #2B5468"></i>empty</span>
+    <span class="sim-stats">same-group <b data-same>–</b><span class="sep">·</span>unhappy <b data-unhappy>–</b><span class="sep">·</span>step <b data-step>0</b></span>
+    <span class="sim-status" data-status>Running</span>
+  </div>
+</div></div><figcaption>A real Segregation model running in this page. Each resident moves when fewer than 30% of its neighbours share its group — and the neighbourhood sorts itself. Drag the slider.</figcaption></figure>
+  </div>
+</div></div></section>
+
+<div class="band-tight"><div class="wrap">
+  <div class="steps">
+    <div class="step"><span class="step-n">01 — ASK</span><h3>Say what you want to understand</h3>
+      <p>"Does a small preference for similar neighbours sort a mixed city?" Plain language, no code.</p></div>
+    <div class="step"><span class="step-n">02 — APPROVE</span><h3>Read the plan, then say yes</h3>
+      <p>Agents, rules, what it will measure, what it assumes. Nothing is written until you approve.</p></div>
+    <div class="step"><span class="step-n">03 — RUN</span><h3>Get a model you can check</h3>
+      <p>It writes the model, pins it, and runs the sweep. The model cannot change while the run is going.</p></div>
+  </div>
+  <p class="note" style="margin-top:1.6rem;max-width:70ch">Agent-based modeling means simulating many individual
+  agents — people, cells, firms, patches of land — whose local rules produce the pattern you see. MemoSim gives
+  you the assistant to build one, and the record to defend it.</p>
+</div></div>
+
+<section class="band band-surface"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">What you get</span><h2>Not a chat answer. Four things you can keep.</h2><p class="lede">This is the difference between an assistant that talks and a tool that produces research artefacts.</p></div>
+  <div class="grid g2" style="align-items:start;gap:2rem">
+    <div class="deliverables">
+      <div class="deliv">
+        <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>
+        <div><h3>The model</h3><p>A standard NetLogo model file, <code>.nlogox</code>, that you can open, read and
+        edit by hand — with its assumptions in the Info tab.</p></div>
+      </div>
+      <div class="deliv">
+        <svg viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 12h3M12 12h8M4 17h6M15 17h5"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="12" cy="17" r="2"/></svg>
+        <div><h3>The experiment</h3><p>Which parameters vary, how many repetitions, for how many ticks, and what
+        gets measured. Saved with the model, so the run can be repeated.</p></div>
+      </div>
+      <div class="deliv">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M3.5 10h17M9 10v9"/></svg>
+        <div><h3>The results</h3><p>A table, one row per run, that you can export, plot or paste into a paper —
+        plus the figure, if you want it drawn.</p></div>
+      </div>
+      <div class="deliv">
+        <svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h4"/></svg>
+        <div><h3>The method text</h3><p>An ODD description of the model and a methods paragraph, drafted from what
+        was actually built — not from what you hoped to build.</p></div>
+      </div>
+    </div>
+    <figure class="figure"><div class="figure-bar"><span class="dot"></span>example result — 12 runs per threshold<span class="badge">csv</span></div><div class="figure-body"><div class="table-sm"><div class="tablewrap"><table class=""><thead><tr><th class="num">threshold</th><th class="num">same-group</th><th class="num">s.d.</th></tr></thead><tbody><tr><td class="num">0</td><td class="num">0.57</td><td class="num">0.008</td></tr><tr><td class="num">0.1</td><td class="num">0.58</td><td class="num">0.014</td></tr><tr><td class="num">0.2</td><td class="num">0.59</td><td class="num">0.010</td></tr><tr><td class="num">0.3</td><td class="num">0.64</td><td class="num">0.010</td></tr><tr><td class="num">0.4</td><td class="num">0.68</td><td class="num">0.011</td></tr><tr><td class="num">0.5</td><td class="num">0.73</td><td class="num">0.017</td></tr></tbody></table></div></div></div><figcaption>An example result: means of 12 runs per threshold, recorded by the experiment. The run-level table (96 rows) ships with Memo 01, so you can check the average yourself.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band band-midnight"><div class="wrap">
+  <div class="advantage">
+    <div>
+      <span class="eyebrow">The part that matters</span>
+      <h2 style="margin:.6rem 0 1rem;max-width:18ch">An AI that cannot quietly change your model.</h2>
+      <p class="lede" style="max-width:46ch;margin-bottom:1.4rem">Every tool promises speed. What matters to
+      someone who has to defend a model is what the assistant refuses to do.</p>
+      <ul class="adv-list">
+        <li><span><b>It plans before it writes.</b> Restates your request as agents, rules, measures and
+        assumptions, and waits for approval. Writing is blocked while the gate is closed.</span></li>
+        <li><span><b>It pins the model.</b> While an experiment runs, code and world edits are refused. It will not
+        run an experiment on a model that changed since you approved it.</span></li>
+        <li><span><b>It keeps the receipt.</b> Every tool call, duration and code diff in one log. Every version
+        restorable with one click.</span></li>
+      </ul>
+      <p class="statement" style="margin-top:1.6rem;background:var(--midnight-2);border-color:#2B5468;color:var(--cream)">That is what makes the model defensible: you can show a reviewer the plan you approved, the version that ran, and every change in between.</p>
+      <p style="margin-top:1.2rem"><a href="docs.html#assistant">How the gate, the pin and the log work →</a></p>
+    </div>
+    <div>
+      <figure class="figure"><div class="figure-bar"><span class="dot"></span>plan → work log<span class="badge">one turn</span></div><div class="figure-body"><div class="combo"><div class="plan">
+  <div class="plan-head"><b>Plan — Residential segregation</b><span class="tag t-mute">proposed</span></div>
+  <dl style="margin:0;display:grid;gap:0"><div class="plan-row"><dt>Agents</dt><dd>1,089 residents in two groups, one per patch, on a 33×33 torus</dd></div><div class="plan-row"><dt>Rules</dt><dd>move to a random empty patch when the same-group share of neighbours falls below the threshold</dd></div><div class="plan-row"><dt>Measures</dt><dd>mean same-group share, share of residents satisfied, ticks to settle</dd></div><div class="plan-row"><dt>Levers</dt><dd>min-fraction (0–0.7), move-prob</dd></div><div class="plan-row"><dt>Assumes</dt><dd>two groups, equal size, no preferences over distance or price</dd></div><div class="plan-row"><dt>Changes</dt><dd>one new reporter, mean-same-share; no change to the move rule</dd></div></dl>
+  <div class="plan-actions"><span class="btn btn-primary btn-sm">Approve &amp; build</span><span class="btn btn-ghost btn-sm">Change something</span><span class="note" style="margin-left:auto">Nothing is written until you approve.</span></div>
+</div><div class="divider"></div><pre class="diff"><span class="ctx">@@ to-report segregation-index</span>
+<span class="add">+ to-report mean-same-share</span>
+<span class="add">+   if not any? residents [ report 0 ]</span>
+<span class="add">+   let tot 0  let cnt 0</span>
+<span class="add">+   ask residents [ ... ]</span>
+<span class="add">+   report tot / cnt</span>
+<span class="ctx">  end</span></pre></div></div><figcaption>What you see while it works: the plan you approve, and the diff it writes afterwards — every call timed and logged.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sec-head "><span class="eyebrow">Compare</span><h2>How this differs from what you already do</h2></div>
+  <div class="compare-x">
+    <div class="row-x"><b>A chatbot and NetLogo by hand</b><span>Same speed on a first draft.</span><span>You also get a plan you approved, a log of every change, and runs that cannot drift.</span></div>
+    <div class="row-x"><b>NetLogo alone</b><span>The reference engine, decades of models.</span><span>Same engine and files. MemoSim adds the assistant, the pin and the record.</span></div>
+    <div class="row-x"><b>Mesa, GAMA, Repast</b><span>Powerful for people who code.</span><span>Faster from a question to a first experiment, with the interface and the sweep built in.</span></div>
+  </div>
+  <p class="note mt2">If you are happy in NetLogo, stay. <a href="netlogo.html">What MemoSim adds, and what it does not claim →</a></p>
+</div></section>
+
+<section class="band band-surface"><div class="wrap">
+  <div class="row-between" style="align-items:flex-start;gap:2rem">
+    <div style="max-width:34ch">
+      <span class="eyebrow">The library</span>
+      <h2 style="margin:.5rem 0 .8rem;font-size:1.75rem">62 models, each with its assumptions attached</h2>
+      <p class="lede">Health, environment, social science and economics. Every model states its question, its
+      mechanism, its controls and its limits. We also name the four fields where the library has no models yet,
+      rather than padding it.</p>
+      <p class="mt2"><a class="btn btn-ghost" href="library/">Browse the library</a></p>
+    </div>
+    <div class="big-numbers">
+      <div><b>20</b><span>Health</span></div>
+      <div><b>20</b><span>Environment</span></div>
+      <div><b>20</b><span>Social science</span></div>
+      <div><b>2</b><span>Economics</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="grid g2" style="align-items:center;gap:2.4rem">
+    <div>
+      <span class="eyebrow">Proof</span>
+      <h2 style="margin:.5rem 0 .8rem">We publish the runs, not just the claims.</h2>
+      <p class="lede">Memo 01 asks whether a 30% preference sorts a neighbourhood. 96 headless runs
+      later: 57% of a resident's neighbours already share its group with no preference at all, 64% at
+      0.3, and 90% at 0.7. The model, the experiment and the raw table ship with the sentence that quotes
+      them.</p>
+      <p class="mt2"><a href="memos/01-segregation.html">Read Memo 01 →</a> &nbsp; <a href="memos/">All Memos →</a></p>
+    </div>
+    <figure class="figure"><div class="figure-bar"><span class="dot"></span>results<span class="badge">96 runs</span></div><div class="figure-body"><svg viewBox="0 0 680 300" width="100%" role="img" aria-label="same-group neighbours versus min-fraction" font-family="Plex Mono, monospace" font-size="10"><line x1="56" x2="662" y1="254.0" y2="254.0" stroke="#D9D5C8" stroke-width="1"/><text x="48" y="257.0" text-anchor="end" fill="#4F6672">50%</text><line x1="56" x2="662" y1="206.4" y2="206.4" stroke="#D9D5C8" stroke-width="1"/><text x="48" y="209.4" text-anchor="end" fill="#4F6672">60%</text><line x1="56" x2="662" y1="158.8" y2="158.8" stroke="#D9D5C8" stroke-width="1"/><text x="48" y="161.8" text-anchor="end" fill="#4F6672">70%</text><line x1="56" x2="662" y1="111.2" y2="111.2" stroke="#D9D5C8" stroke-width="1"/><text x="48" y="114.2" text-anchor="end" fill="#4F6672">80%</text><line x1="56" x2="662" y1="63.6" y2="63.6" stroke="#D9D5C8" stroke-width="1"/><text x="48" y="66.6" text-anchor="end" fill="#4F6672">90%</text><line x1="56" x2="662" y1="16.0" y2="16.0" stroke="#D9D5C8" stroke-width="1"/><text x="48" y="19.0" text-anchor="end" fill="#4F6672">100%</text><line x1="56" x2="662" y1="254" y2="254" stroke="#102C3A" stroke-width="1"/><line x1="56.0" x2="56.0" y1="254" y2="258" stroke="#102C3A"/><text x="56.0" y="271" text-anchor="middle" fill="#4F6672">0</text><line x1="142.6" x2="142.6" y1="254" y2="258" stroke="#102C3A"/><text x="142.6" y="271" text-anchor="middle" fill="#4F6672">0.1</text><line x1="229.1" x2="229.1" y1="254" y2="258" stroke="#102C3A"/><text x="229.1" y="271" text-anchor="middle" fill="#4F6672">0.2</text><line x1="315.7" x2="315.7" y1="254" y2="258" stroke="#102C3A"/><text x="315.7" y="271" text-anchor="middle" fill="#4F6672">0.3</text><line x1="402.3" x2="402.3" y1="254" y2="258" stroke="#102C3A"/><text x="402.3" y="271" text-anchor="middle" fill="#4F6672">0.4</text><line x1="488.9" x2="488.9" y1="254" y2="258" stroke="#102C3A"/><text x="488.9" y="271" text-anchor="middle" fill="#4F6672">0.5</text><line x1="575.4" x2="575.4" y1="254" y2="258" stroke="#102C3A"/><text x="575.4" y="271" text-anchor="middle" fill="#4F6672">0.6</text><line x1="662.0" x2="662.0" y1="254" y2="258" stroke="#102C3A"/><text x="662.0" y="271" text-anchor="middle" fill="#4F6672">0.7</text><line x1="56.0" x2="56.0" y1="217.5" y2="225.4" stroke="#08735F" stroke-width="1" opacity=".55"/><line x1="53.0" x2="59.0" y1="217.5" y2="217.5" stroke="#08735F" opacity=".55"/><line x1="53.0" x2="59.0" y1="225.4" y2="225.4" stroke="#08735F" opacity=".55"/><line x1="142.6" x2="142.6" y1="207.3" y2="220.6" stroke="#08735F" stroke-width="1" opacity=".55"/><line x1="139.6" x2="145.6" y1="207.3" y2="207.3" stroke="#08735F" opacity=".55"/><line x1="139.6" x2="145.6" y1="220.6" y2="220.6" stroke="#08735F" opacity=".55"/><line x1="229.1" x2="229.1" y1="206.9" y2="216.4" stroke="#08735F" stroke-width="1" opacity=".55"/><line x1="226.1" x2="232.1" y1="206.9" y2="206.9" stroke="#08735F" opacity=".55"/><line x1="226.1" x2="232.1" y1="216.4" y2="216.4" stroke="#08735F" opacity=".55"/><line x1="315.7" x2="315.7" y1="184.1" y2="193.6" stroke="#08735F" stroke-width="1" opacity=".55"/><line x1="312.7" x2="318.7" y1="184.1" y2="184.1" stroke="#08735F" opacity=".55"/><line x1="312.7" x2="318.7" y1="193.6" y2="193.6" stroke="#08735F" opacity=".55"/><line x1="402.3" x2="402.3" y1="164.0" y2="174.5" stroke="#08735F" stroke-width="1" opacity=".55"/><line x1="399.3" x2="405.3" y1="164.0" y2="164.0" stroke="#08735F" opacity=".55"/><line x1="399.3" x2="405.3" y1="174.5" y2="174.5" stroke="#08735F" opacity=".55"/><line x1="488.9" x2="488.9" y1="135.3" y2="151.7" stroke="#08735F" stroke-width="1" opacity=".55"/><line x1="485.9" x2="491.9" y1="135.3" y2="135.3" stroke="#08735F" opacity=".55"/><line x1="485.9" x2="491.9" y1="151.7" y2="151.7" stroke="#08735F" opacity=".55"/><line x1="575.4" x2="575.4" y1="91.9" y2="104.2" stroke="#08735F" stroke-width="1" opacity=".55"/><line x1="572.4" x2="578.4" y1="91.9" y2="91.9" stroke="#08735F" opacity=".55"/><line x1="572.4" x2="578.4" y1="104.2" y2="104.2" stroke="#08735F" opacity=".55"/><line x1="662.0" x2="662.0" y1="55.0" y2="68.1" stroke="#08735F" stroke-width="1" opacity=".55"/><line x1="659.0" x2="665.0" y1="55.0" y2="55.0" stroke="#08735F" opacity=".55"/><line x1="659.0" x2="665.0" y1="68.1" y2="68.1" stroke="#08735F" opacity=".55"/><path d="M56.0 221.5 L142.6 214.0 L229.1 211.6 L315.7 188.9 L402.3 169.2 L488.9 143.5 L575.4 98.1 L662.0 61.6" fill="none" stroke="#08735F" stroke-width="2"/><circle cx="56.0" cy="221.5" r="3.2" fill="#F4F1E8" stroke="#08735F" stroke-width="2"/><circle cx="142.6" cy="214.0" r="3.2" fill="#F4F1E8" stroke="#08735F" stroke-width="2"/><circle cx="229.1" cy="211.6" r="3.2" fill="#F4F1E8" stroke="#08735F" stroke-width="2"/><circle cx="315.7" cy="188.9" r="3.2" fill="#F4F1E8" stroke="#08735F" stroke-width="2"/><circle cx="402.3" cy="169.2" r="3.2" fill="#F4F1E8" stroke="#08735F" stroke-width="2"/><circle cx="488.9" cy="143.5" r="3.2" fill="#F4F1E8" stroke="#08735F" stroke-width="2"/><circle cx="575.4" cy="98.1" r="3.2" fill="#F4F1E8" stroke="#08735F" stroke-width="2"/><circle cx="662.0" cy="61.6" r="3.2" fill="#F4F1E8" stroke="#08735F" stroke-width="2"/><text x="359.0" y="294" text-anchor="middle" fill="#102C3A">min-fraction</text><text transform="translate(14 135.0) rotate(-90)" text-anchor="middle" fill="#102C3A">same-group neighbours</text></svg></div><figcaption>Memo 01, 96 runs in MemoSim 1.1.4. The raw CSV is published with the Memo.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band band-midnight"><div class="wrap">
+  <div class="row-between" style="align-items:end;gap:2rem">
+    <div>
+      <h2 style="color:var(--cream);max-width:16ch">Five minutes to your first model.</h2>
+      <p class="lede mt1" style="max-width:44ch">Download it, open a model, change one assumption and run it
+      again. No account, no email, no sales call.</p>
+    </div>
+    <div class="row">
+      <a class="btn btn-primary" href="https://github.com/MemoSim/app/releases/download/v1.1.4/MemoSim-1.1.4-macOS.dmg" data-dl="mac">Download for macOS</a>
+      <a class="btn btn-ghost" style="color:var(--cream);border-color:#2B5468" href="https://github.com/MemoSim/app/releases/download/v1.1.4/MemoSim-1.1.4.exe" data-dl="win">Windows</a>
+    </div>
+  </div>
+  <p class="note mt2" style="color:var(--cream-dim)">v1.1.4 · 22 November 2026 · GPL-2.0-or-later · installers are not
+  notarised yet, and the <a href="download.html#warnings">download page says so</a>.</p>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="download.html">Download 1.1.4</a></li>
+          <li><a href="library/">Library</a></li>
+          <li><a href="memos/">Memos</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="research.html">Reproducibility and citation</a></li>
+          <li><a href="keys.html">Keys, cost and privacy</a></li>
+          <li><a href="netlogo.html">NetLogo and credits</a></li>
+          <li><a href="netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+<script src="assets/schelling.js" defer></script>
+</body>
+</html>

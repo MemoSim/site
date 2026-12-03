@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Patient movement through healthcare systems — MemoSim library</title>
+<meta name="description" content="Arrival: Each tick, a new patient appears in the waiting area with probability arrival-rate (as a percentage), up to max-patients total in the system at once.">
+<link rel="canonical" href="https://memosim.com/library/patient-movement-through-healthcare-systems.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Patient movement through healthcare systems — MemoSim library">
+<meta property="og:description" content="Arrival: Each tick, a new patient appears in the waiting area with probability arrival-rate (as a percentage), up to max-patients total in the system at once.">
+<meta property="og:url" content="https://memosim.com/library/patient-movement-through-healthcare-systems.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../library/">Library</a><span>/</span><span>Health and life sciences</span></p>
+  <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">Patient movement through healthcare systems</h1>
+  <p class="lede">Arrival: Each tick, a new patient appears in the waiting area with probability arrival-rate (as a percentage), up to max-patients total in the system at once.</p>
+  <div class="row mt2">
+    <a class="btn btn-primary" href="files/patient-movement-through-healthcare-systems.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
+    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+  </div>
+  <div class="callout warn"><b>Read the assumptions first.</b> The model itself says it is illustrative and uncalibrated. Treat its output as a demonstration of a mechanism, not an estimate of a real system.</div>
+  <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">
+    <div class="article"><p><strong>Category:</strong> Health and Life Sciences <strong>Status:</strong> Illustrative and uncalibrated — this is a teaching model, not a scientifically validated simulation.</p>
+<h3>Overview</h3>
+<p>This model shows how patients move through a simplified healthcare system with three spatial zones:</p>
+<ul>
+<li><strong>Waiting area</strong> (left, blue-grey): new patients arrive here.</li>
+<li><strong>Treatment area</strong> (right, green): patients are treated after triage.</li>
+<li><strong>Discharge area</strong> (far left, yellow-green): patients leave the system.</li>
+</ul>
+<h3>Mechanism</h3>
+<p>1. <strong>Arrival:</strong> Each tick, a new patient appears in the waiting area with probability <code>arrival-rate</code> (as a percentage), up to <code>max-patients</code> total in the system at once. 2. <strong>Triage:</strong> A triage nurse (dark red dot) stands in the waiting area. Patients walk toward the nurse; when close enough, they are assigned a random <strong>severity</strong> score (0–100). Higher severity means the patient is sicker. 3. <strong>Treatment:</strong> Triaged patients walk to the treatment zone. Once there, they are treated with a probability that decreases with severity (sicker patients take longer). 4. <strong>Discharge:</strong> Treated patients walk to the discharge zone and leave the system (they are removed from the model).</p>
+<h3>Controls</h3>
+<p>| Widget | Meaning | Units | |---|---|---| | <strong>arrival-rate</strong> | Probability per tick that a new patient arrives | % per tick | | <strong>max-patients</strong> | Maximum number of patients allowed in the system at once | patients |</p>
+<h3>Monitors and Plots</h3>
+<ul>
+<li><strong>Patients in system</strong> – current number of patients present.</li>
+<li><strong>Admitted / Treated / Discharged</strong> – cumulative counts.</li>
+<li><strong>Patient flow over time</strong> – plot of in-system count and cumulative treated/discharged.</li>
+</ul>
+<h3>Assumptions and Limitations</h3>
+<ul>
+<li>The system is a single, simplified facility with no queues, no bed capacity, and no staff workload limits.</li>
+<li>Severity is random and does not change over time.</li>
+<li>There is no mortality, no readmission, and no differentiation by patient type.</li>
+<li>Staff are fixed in position; they do not move or get tired.</li>
+<li>The model is <strong>illustrative only</strong> and is <strong>not calibrated</strong> to any real healthcare dataset. It is intended to help students think about flow, bottlenecks, and throughput in healthcare systems.</li>
+</ul></div>
+    <div style="display:grid;gap:1rem;align-content:start"><dl class="kv "><div><dt>Field</dt><dd>Health and life sciences</dd></div><div><dt>Model file</dt><dd><code>Patient-movement-through-healthcare-systems-c9996ec8fbb2.nlogox</code> · 41 KB</dd></div><div><dt>Controls</dt><dd><code>arrival-rate</code>, <code>max-patients</code></dd></div><div><dt>Reporters</dt><dd><code>total-in-system</code>, <code>avg-severity</code>, <code>throughput</code></dd></div><div><dt>Procedures</dt><dd><code>setup</code>, <code>layout-zones</code>, <code>place-staff</code>, <code>go</code>, <code>spawn-patient</code>, <code>total-in-system</code>, <code>avg-severity</code>, <code>throughput</code></dd></div><div><dt>Experiment</dt><dd>none pinned in this file</dd></div><div><dt>Documentation</dt><dd>6/7 · 315 words in the Info tab</dd></div></dl></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

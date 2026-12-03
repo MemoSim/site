@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Biodiversity loss and ecosystem resilience — MemoSim library</title>
+<meta name="description" content="The world is a grid of habitat patches.">
+<link rel="canonical" href="https://memosim.com/library/biodiversity-loss-and-ecosystem-resilience.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Biodiversity loss and ecosystem resilience — MemoSim library">
+<meta property="og:description" content="The world is a grid of habitat patches.">
+<meta property="og:url" content="https://memosim.com/library/biodiversity-loss-and-ecosystem-resilience.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../library/">Library</a><span>/</span><span>Natural and environmental sciences</span></p>
+  <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">Biodiversity loss and ecosystem resilience</h1>
+  <p class="lede">The world is a grid of habitat patches.</p>
+  <div class="row mt2">
+    <a class="btn btn-primary" href="files/biodiversity-loss-and-ecosystem-resilience.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
+    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+  </div>
+  <div class="callout warn"><b>Read the assumptions first.</b> The model itself says it is illustrative and uncalibrated. Treat its output as a demonstration of a mechanism, not an estimate of a real system.</div>
+  <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">
+    <div class="article"><p><strong>Category:</strong> Natural and Environmental Sciences <strong>Status:</strong> Illustrative and uncalibrated. This is a teaching model, not a scientifically validated result.</p>
+<h3>Mechanism</h3>
+<p>The world is a grid of habitat patches. Each patch is in one of three states:</p>
+<ul>
+<li><strong>Green (native):</strong> supports native species.</li>
+<li><strong>Brown (degraded):</strong> partially converted; reduced support.</li>
+<li><strong>Gray (lost):</strong> no support.</li>
+</ul>
+<p>Five species are placed on the grid. Each species has:</p>
+<ul>
+<li><strong>Habitat need:</strong> the minimum fraction of green neighbors required to survive.</li>
+<li><strong>Dispersal range:</strong> how far it can move each tick.</li>
+<li><strong>Reproduction:</strong> a per-tick probability of producing an offspring when habitat is good.</li>
+</ul>
+<p>Each tick:</p>
+<p>1. <strong>Habitat loss:</strong> native patches degrade at <code>habitat-loss-rate</code> %; degraded patches are lost at half that rate; lost patches recover at <code>recovery-rate</code> %. 2. <strong>Species movement:</strong> each individual moves toward the nearest green patch within its dispersal range. 3. <strong>Survival:</strong> if the fraction of green neighbors is below the species' habitat need, individuals die with a probability proportional to the shortfall. 4. <strong>Reproduction:</strong> if habitat is well above the need, individuals reproduce at <code>reproduction-rate</code> %. 5. <strong>Extinction tracking:</strong> a species is extinct when no individuals remain. The <strong>resilience score</strong> is 100 × (species alive / total species).</p>
+<h3>Controls</h3>
+<p>| Widget | Range | Default | Meaning | |---|---|---|---| | Habitat loss rate | 0–10 %/tick | 2 | Probability a native patch degrades each tick | | Recovery rate | 0–10 %/tick | 1 | Probability a lost patch recovers each tick | | Reproduction rate | 0–30 %/tick | 10 | Probability of reproduction when habitat is good |</p>
+<h3>Monitors and Plots</h3>
+<ul>
+<li><strong>Species alive:</strong> number of species with at least one individual.</li>
+<li><strong>Extinctions:</strong> number of species that have gone extinct.</li>
+<li><strong>Resilience score:</strong> 0–100, fraction of species still present.</li>
+<li><strong>Plot:</strong> species alive (green) and resilience score / 20 (red) over time.</li>
+</ul>
+<h3>Assumptions and Limitations</h3>
+<ul>
+<li>Habitat loss is spatially random; real loss is often clustered.</li>
+<li>Species do not interact (no competition, predation, or mutualism).</li>
+<li>Dispersal is limited to a fixed radius; no long-distance dispersal.</li>
+<li>Recovery is uniform and slow; real recovery depends on context.</li>
+<li>The model is <strong>illustrative and uncalibrated</strong>: parameters are chosen for pedagogical clarity, not to match any real ecosystem.</li>
+<li>World size is modest (31 × 31 patches) and populations are bounded to keep the simulation fast in NetLogo Web.</li>
+</ul></div>
+    <div style="display:grid;gap:1rem;align-content:start"><dl class="kv "><div><dt>Field</dt><dd>Natural and environmental sciences</dd></div><div><dt>Model file</dt><dd><code>Biodiversity-loss-and-ecosystem-resilience-8cd0060ceb50.nlogox</code> · 42 KB</dd></div><div><dt>Controls</dt><dd><code>habitat-loss-rate</code>, <code>recovery-rate</code>, <code>reproduction-rate</code></dd></div><div><dt>Reporters</dt><dd><code>patches-within</code>, <code>alive-species-count</code></dd></div><div><dt>Procedures</dt><dd><code>setup</code>, <code>go</code>, <code>recolor</code>, <code>patches-within</code>, <code>alive-species-count</code></dd></div><div><dt>Experiment</dt><dd>none pinned in this file</dd></div><div><dt>Documentation</dt><dd>5/7 · 358 words in the Info tab</dd></div></dl></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

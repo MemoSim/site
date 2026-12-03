@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Residential segregation — MemoSim library</title>
+<meta name="description" content="This is an illustrative, uncalibrated educational model of residential segregation, inspired by Thomas Schelling's classic 1971 model.">
+<link rel="canonical" href="https://memosim.com/library/residential-segregation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Residential segregation — MemoSim library">
+<meta property="og:description" content="This is an illustrative, uncalibrated educational model of residential segregation, inspired by Thomas Schelling's classic 1971 model.">
+<meta property="og:url" content="https://memosim.com/library/residential-segregation.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <p class="kicker-row"><a href="../library/">Library</a><span>/</span><span>Social sciences</span></p>
+  <h1 style="margin:.6rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.5rem);max-width:26ch">Residential segregation</h1>
+  <p class="lede">This is an illustrative, uncalibrated educational model of residential segregation, inspired by Thomas Schelling's classic 1971 model.</p>
+  <div class="row mt2">
+    <a class="btn btn-primary" href="files/residential-segregation.nlogox" download>Download .nlogox</a>
+    <a class="btn btn-ghost" href="../download.html">Get MemoSim</a>
+    <span class="label">opens in MemoSim · NetLogo 7 engine</span>
+  </div>
+  <div class="callout warn"><b>Read the assumptions first.</b> The model itself says it is illustrative and uncalibrated. Treat its output as a demonstration of a mechanism, not an estimate of a real system.</div>
+  <div class="grid g2" style="align-items:start;margin-top:1.6rem;gap:2rem">
+    <div class="article"><h3>Overview</h3>
+<p>This is an <strong>illustrative, uncalibrated</strong> educational model of residential segregation, inspired by Thomas Schelling's classic 1971 model. It shows how small individual preferences for similar neighbors can produce large-scale spatial segregation.</p>
+<h3>Mechanism</h3>
+<ul>
+<li>The world is a 33×33 toroidal grid of patches.</li>
+<li>Two groups of residents (red and blue) are placed randomly, one per patch.</li>
+<li>Each resident is <strong>satisfied</strong> if at least <code>min-fraction</code> of their <em>occupied</em> 8-neighbor patches contain a resident of the same group.</li>
+<li>Each tick, every unsatisfied resident moves to a random empty patch (with probability <code>move-prob</code>).</li>
+<li>The process repeats until an absorbing state (all residents satisfied) is reached.</li>
+</ul>
+<h3>Controls</h3>
+<ul>
+<li><strong>min-fraction</strong> (0–1): the minimum fraction of same-group neighbors a resident requires to be satisfied. Higher values produce stronger segregation.</li>
+<li><strong>move-prob</strong> (0–1): the probability that an unsatisfied resident actually moves each tick. 1 means all unsatisfied residents move every tick.</li>
+</ul>
+<h3>Monitors and Plots</h3>
+<ul>
+<li><strong>Satisfied residents</strong>: number of residents currently satisfied.</li>
+<li><strong>Segregation index</strong>: a measure of how segregated the population is (0 = fully mixed, 1 = fully segregated).</li>
+<li><strong>Segregation over time</strong>: plot of the segregation index across ticks.</li>
+</ul>
+<h3>Assumptions and Limitations</h3>
+<ul>
+<li>Residents are identical within their group; no income, race, or other attributes are modeled.</li>
+<li>Movement is random (no preference for specific locations).</li>
+<li>The world is small and bounded; results may not scale to real cities.</li>
+<li>The model is <strong>illustrative only</strong> and is <strong>not calibrated</strong> to any real-world data. It is a teaching tool for understanding how local preferences can generate global patterns.</li>
+</ul>
+<h3>Category</h3>
+<p>Social Sciences</p></div>
+    <div style="display:grid;gap:1rem;align-content:start"><dl class="kv "><div><dt>Field</dt><dd>Social sciences</dd></div><div><dt>Model file</dt><dd><code>Residential-segregation-c2da2c3d9a88.nlogox</code> · 40 KB</dd></div><div><dt>Controls</dt><dd><code>min-fraction</code>, <code>move-prob</code></dd></div><div><dt>Reporters</dt><dd><code>satisfied?</code>, <code>segregation-index</code>, <code>fully-segregated?</code></dd></div><div><dt>Procedures</dt><dd><code>setup</code>, <code>go</code>, <code>satisfied?</code>, <code>segregation-index</code>, <code>fully-segregated?</code></dd></div><div><dt>Experiment</dt><dd>none pinned in this file</dd></div><div><dt>Documentation</dt><dd>6/7 · 257 words in the Info tab</dd></div></dl><p class="note mt2">This model is the subject of <a href="../memos/01-segregation.html">Memo 01 — Does a 30% preference turn a mixed neighbourhood into two?</a>, where its experiment, repetitions and raw CSV are published.</p></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>
