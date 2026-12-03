@@ -33,6 +33,8 @@ No dependencies beyond the Python standard library.
 
 ## Hosting
 
+The records to paste into Cloudflare, and the registrar step, are in [`dns/README.md`](./dns/README.md).
+
 - **GitHub Pages**, source = `gh-pages` branch (root), custom domain `memosim.com`, HTTPS enforced once
   the certificate is issued.
 - **DNS**: point the domain at Pages — `A` records `185.199.108.153`–`185.199.111.153`, `AAAA`

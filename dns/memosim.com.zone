@@ -1,0 +1,36 @@
+; memosim.com — DNS zone for GitHub Pages
+; Import into Cloudflare (DNS → Records → Import) or paste the records manually.
+; Origin: memosim.com.  TTL 3600.
+;
+; Keep every record DNS-only (grey cloud) until GitHub has issued the certificate
+; for memosim.com. The Cloudflare proxy in front of GitHub Pages blocks the ACME
+; validation and the apex redirect.
+
+$ORIGIN memosim.com.
+$TTL 3600
+
+; --- apex: GitHub Pages -----------------------------------------------------
+@       IN  A     185.199.108.153
+@       IN  A     185.199.109.153
+@       IN  A     185.199.110.153
+@       IN  A     185.199.111.153
+
+@       IN  AAAA  2606:50c0:8000::153
+@       IN  AAAA  2606:50c0:8000::154
+@       IN  AAAA  2606:50c0:8000::155
+@       IN  AAAA  2606:50c0:8000::156
+
+; --- www: canonical host is the apex, Pages redirects www -> apex -----------
+www     IN  CNAME memosim.github.io.
+
+; --- optional, only after enabling Cloudflare Email Routing ------------------
+; hello@memosim.com and contact@memosim.com forward to the mailbox you choose.
+; Cloudflare adds these for you when you enable Email Routing; kept here for reference.
+;
+; @     IN  MX   10 route1.mx.cloudflare.net.
+; @     IN  MX   20 route2.mx.cloudflare.net.
+; @     IN  MX   30 route3.mx.cloudflare.net.
+; @     IN  TXT  "v=spf1 include:_spf.mx.cloudflare.net ~all"
+
+; --- optional: mail authentication hygiene ----------------------------------
+; _dmarc  IN  TXT  "v=DMARC1; p=none; rua=mailto:hello@memosim.com"
