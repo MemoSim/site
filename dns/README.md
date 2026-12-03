@@ -51,6 +51,13 @@ curl -I https://memosim.com      # 200, certificate for memosim.com
 
 ## 5. Turn on HTTPS enforcement
 
+> **Done, 3 December 2026.** The zone is proxied (orange cloud on all nine records), SSL/TLS mode is
+> **Full**, and Always Use HTTPS is on. The certificate is Cloudflare's Universal SSL for `memosim.com`
+> (Let's Encrypt, expires 3 March 2027). GitHub's own certificate request was abandoned: with the proxy in
+> front, GitHub cannot complete domain validation, so it will stay in `new` indefinitely. Do not switch the
+> proxy off without expecting the certificate warning to return.
+
+
 Once `https://memosim.com` answers 200 with a valid certificate, Pages can be told to redirect all HTTP
 traffic. From this repository:
 

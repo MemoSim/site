@@ -42,8 +42,10 @@ advancing in every case. Experiments and sweeps remain desktop-only.
 
 The records to paste into Cloudflare, and the registrar step, are in [`dns/README.md`](./dns/README.md).
 
-- **GitHub Pages**, source = `gh-pages` branch (root), custom domain `memosim.com`, HTTPS enforced once
-  the certificate is issued.
+- **GitHub Pages**, source = `gh-pages` branch (root), custom domain `memosim.com`.
+- **Cloudflare in front** (proxied, SSL mode Full, Always Use HTTPS on): TLS terminates at the edge with a
+  Cloudflare Universal certificate for `memosim.com`. GitHub's own certificate stays unissued while the proxy
+  is on — that is the trade-off accepted on 3 December 2026, recorded in `dns/README.md`.
 - **DNS**: point the domain at Pages — `A` records `185.199.108.153`–`185.199.111.153`, `AAAA`
   `2606:50c0:8000::153`–`::156`, and `CNAME www → memosim.github.io`.
 - Installers (368 MB) stay on GitHub Releases; they are never copied into this repository.
