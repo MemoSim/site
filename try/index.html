@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Run a model in your browser — MemoSim</title>
+<meta name="description" content="NetLogo Web 2.15.3 running MemoSim library models in the page: pick a model, press Setup, then Go.">
+<link rel="canonical" href="https://memosim.com/try/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoSim">
+<meta property="og:title" content="Run a model in your browser — MemoSim">
+<meta property="og:description" content="NetLogo Web 2.15.3 running MemoSim library models in the page: pick a model, press Setup, then Go.">
+<meta property="og:url" content="https://memosim.com/try/index.html">
+<meta property="og:image" content="https://memosim.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102C3A">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="stylesheet" href="../assets/brand.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span><small>agent-based modeling studio</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../library/" aria-current="page">Library</a><a href="../memos/">Memos</a><a href="../docs.html">Docs</a><a href="../research.html">Research</a><a href="../work-with-us.html">Work with us</a>
+      <a class="btn btn-primary btn-sm" href="../download.html">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="band band-tight"><div class="wrap">
+  <div class="row-between" style="align-items:flex-end;gap:1rem">
+    <div>
+      <span class="eyebrow">Run it now</span>
+      <h1 style="margin:.4rem 0 .3rem;font-size:clamp(1.6rem,3vw,2.1rem)">A model in your browser</h1>
+      <p class="note" style="max-width:60ch">NetLogo Web 2.15.3, served from this site. Pick a model, press
+      <b>Setup</b>, then <b>Go</b>. Nothing is uploaded and nothing is installed; the whole engine runs in this
+      tab. Some library models use features NetLogo Web does not implement, and will not run here — the
+      download still works.</p>
+    </div>
+    <label class="search" style="flex:0 1 320px"><span class="mono" style="font-size:.7rem;color:var(--muted)">MODEL</span>
+      <select id="model-pick" style="border:0;background:transparent;font:inherit;font-size:.9rem;color:var(--ink);width:100%"><option value="consumer-choice-and-adoption">Consumer choice and adoption — Economics and finance</option><option value="price-formation-and-market-dynamics">Price formation and market dynamics — Economics and finance</option><option value="aging-caregiving-and-long-term-care">Aging caregiving and long term care — Health and life sciences</option><option value="antimicrobial-resistance">Antimicrobial resistance — Health and life sciences</option><option value="chronic-disease-prevention-and-management">Chronic disease prevention and management — Health and life sciences</option><option value="clinical-workforce-distribution">Clinical workforce distribution — Health and life sciences</option><option value="emergency-department-congestion">Emergency department congestion — Health and life sciences</option><option value="health-impacts-of-pollution-and-heat">Health impacts of pollution and heat — Health and life sciences</option><option value="health-misinformation-and-trust">Health misinformation and trust — Health and life sciences</option><option value="healthcare-access-and-geographic-inequality">Healthcare access and geographic inequality — Health and life sciences</option><option value="hospital-acquired-infection">Hospital acquired infection — Health and life sciences</option><option value="hospital-bed-and-staff-allocation">Hospital bed and staff allocation — Health and life sciences</option><option value="infectious-disease-transmission">Infectious disease transmission — Health and life sciences</option><option value="medication-adherence">Medication adherence — Health and life sciences</option><option value="mental-health-service-access">Mental health service access — Health and life sciences</option><option value="microbial-or-cellular-population-interactions">Microbial or cellular population interactions — Health and life sciences</option><option value="non-pharmaceutical-interventions-and-behavior">Non pharmaceutical interventions and behavior — Health and life sciences</option><option value="organ-transplantation-and-allocation-policy">Organ transplantation and allocation policy — Health and life sciences</option><option value="outbreak-detection-and-contact-tracing">Outbreak detection and contact tracing — Health and life sciences</option><option value="patient-movement-through-healthcare-systems">Patient movement through healthcare systems — Health and life sciences</option><option value="smoking-diet-and-physical-activity-behavior">Smoking diet and physical activity behavior — Health and life sciences</option><option value="vaccination-uptake-and-hesitancy">Vaccination uptake and hesitancy — Health and life sciences</option><option value="biodiversity-loss-and-ecosystem-resilience">Biodiversity loss and ecosystem resilience — Natural and environmental sciences</option><option value="carbon-sequestration-and-land-management">Carbon sequestration and land management — Natural and environmental sciences</option><option value="climate-driven-species-migration">Climate driven species migration — Natural and environmental sciences</option><option value="coastal-erosion-and-managed-retreat">Coastal erosion and managed retreat — Natural and environmental sciences</option><option value="drought-response-and-agricultural-adaptation">Drought response and agricultural adaptation — Natural and environmental sciences</option><option value="farmer-adaptation-to-climate-variability">Farmer adaptation to climate variability — Natural and environmental sciences</option><option value="fisheries-and-shared-resource-management">Fisheries and shared resource management — Natural and environmental sciences</option><option value="forest-growth-fires-and-regeneration">Forest growth fires and regeneration — Natural and environmental sciences</option><option value="grazing-pressure-and-rangeland-degradation">Grazing pressure and rangeland degradation — Natural and environmental sciences</option><option value="groundwater-extraction-and-depletion">Groundwater extraction and depletion — Natural and environmental sciences</option><option value="habitat-fragmentation-and-wildlife-corridors">Habitat fragmentation and wildlife corridors — Natural and environmental sciences</option><option value="human-wildlife-conflict">Human wildlife conflict — Natural and environmental sciences</option><option value="invasive-species-spread">Invasive species spread — Natural and environmental sciences</option><option value="land-use-and-land-cover-change">Land use and land cover change — Natural and environmental sciences</option><option value="pollinator-networks-and-crop-yield">Pollinator networks and crop yield — Natural and environmental sciences</option><option value="predator-prey-dynamics">Predator prey dynamics — Natural and environmental sciences</option><option value="renewable-resource-harvesting">Renewable resource harvesting — Natural and environmental sciences</option><option value="species-competition-and-coexistence">Species competition and coexistence — Natural and environmental sciences</option><option value="water-allocation-among-users-and-ecosystems">Water allocation among users and ecosystems — Natural and environmental sciences</option><option value="watershed-pollution-and-nutrient-runoff">Watershed pollution and nutrient runoff — Natural and environmental sciences</option><option value="collective-action-and-protest">Collective action and protest — Social sciences</option><option value="community-resilience-after-disasters">Community resilience after disasters — Social sciences</option><option value="cooperation-and-social-dilemmas">Cooperation and social dilemmas — Social sciences</option><option value="crime-patterns-and-community-response">Crime patterns and community response — Social sciences</option><option value="cultural-transmission-and-language-change">Cultural transmission and language change — Social sciences</option><option value="homelessness-and-housing-instability">Homelessness and housing instability — Social sciences</option><option value="household-formation-and-fertility">Household formation and fertility — Social sciences</option><option value="inequality-and-social-mobility">Inequality and social mobility — Social sciences</option><option value="integration-of-newcomers-and-refugees">Integration of newcomers and refugees — Social sciences</option><option value="migration-and-displacement">Migration and displacement — Social sciences</option><option value="opinion-polarization">Opinion polarization — Social sciences</option><option value="peer-influence-and-adolescent-behavior">Peer influence and adolescent behavior — Social sciences</option><option value="radicalization-and-recruitment">Radicalization and recruitment — Social sciences</option><option value="residential-segregation" selected>Residential segregation — Social sciences</option><option value="rumor-and-misinformation-diffusion">Rumor and misinformation diffusion — Social sciences</option><option value="school-choice-and-educational-segregation">School choice and educational segregation — Social sciences</option><option value="social-network-formation-and-change">Social network formation and change — Social sciences</option><option value="social-norms-and-norm-change">Social norms and norm change — Social sciences</option><option value="trust-formation-and-institutional-legitimacy">Trust formation and institutional legitimacy — Social sciences</option><option value="workplace-networks-and-collaboration">Workplace networks and collaboration — Social sciences</option></select>
+    </label>
+  </div>
+</div></section>
+<section class="band" style="padding-top:0">
+  <div class="wrap" style="max-width:1400px">
+    <div class="figure" style="padding:0;overflow:hidden">
+      <div class="figure-bar"><span class="dot"></span>nlw · 2.15.3<span class="badge">browser</span></div>
+      <iframe id="nlw" title="NetLogo Web" src="../nlw/index.html?url=/library/files/residential-segregation.nlogox"
+        style="display:block;width:100%;height:min(78vh,900px);border:0;background:var(--paper)"></iframe>
+    </div>
+    <p class="note mt2">Engine: NetLogo Web 2.15.3 — the browser edition of the NetLogo engine. It supports the
+    NetLogo 6.4 language; MemoSim's desktop engine is NetLogo 7. Experiments and BehaviorSpace runs are
+    desktop-only. <a href="../library/">Back to the library →</a></p>
+  </div>
+</section>
+<script>
+  var pick = document.getElementById('model-pick'), frame = document.getElementById('nlw');
+  function load() { frame.src = '../nlw/index.html?url=/library/files/' + pick.value + '.nlogox'; }
+  pick.addEventListener('change', load);
+  var wanted = new URLSearchParams(location.search).get('model');
+  if (wanted) { pick.value = wanted; load(); }
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 1024 1024" role="img" aria-label="MemoSim"><rect x="48" y="48" width="928" height="928" rx="216" fill="#17384A"/><path d="M246 716V322L512 588L778 322V716" fill="none" stroke="#60E0C3" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="246" cy="322" r="66" fill="#F4F1E8"/><circle cx="778" cy="322" r="66" fill="#F4F1E8"/><circle cx="512" cy="588" r="66" fill="#F4BE69"/><circle cx="246" cy="716" r="48" fill="#60E0C3"/><circle cx="778" cy="716" r="48" fill="#60E0C3"/></svg><span>MemoSim</span></a>
+        <p>A free, open-source studio for agent-based models. Built on NetLogo 7. A model is a memo you can run.</p>
+        <p class="follow mt2">Follow the evidence.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../download.html">Download 1.1.4</a></li>
+          <li><a href="../library/">Library</a></li>
+          <li><a href="../memos/">Memos</a></li>
+          <li><a href="../docs.html">Docs</a></li>
+          <li><a href="../changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="../research.html">Reproducibility and citation</a></li>
+          <li><a href="../keys.html">Keys, cost and privacy</a></li>
+          <li><a href="../netlogo.html">NetLogo and credits</a></li>
+          <li><a href="../netlogo.html#licence">Licence (GPL-2.0-or-later)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-us.html">Work with us</a></li>
+          <li><a href="https://github.com/MemoSim/app">GitHub</a></li>
+          <li><a href="https://github.com/MemoSim/app/discussions">Discussions</a></li>
+          <li><a href="mailto:unes.jalali@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>MemoSim 1.1.4 · 22 November 2026</span>
+      <span>GPL-2.0-or-later</span>
+      <span>No tracking by default</span>
+      <span>Independent project, not affiliated with the NetLogo project</span>
+      <span>© <span data-year>2026</span> MemoSim</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>
