@@ -263,6 +263,7 @@ def main():
     emit("memos/01-segregation.html", pages_a.memo01())
     emit("memos/02-polarization.html", pages_a.memo02())
     emit("memos/03-rumor-debunk.html", pages_a.memo03())
+    emit("how-it-works.html", pages_b.how_it_works())
     emit("try/index.html", pages_b.try_page(MODELS))
     emit("docs.html", pages_b.docs())
     emit("research.html", pages_b.research())

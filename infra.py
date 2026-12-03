@@ -273,7 +273,7 @@ def bar_chart(groups, series, y_lo, y_hi, y_ticks, x_label, y_label, width=680, 
 
 # ---------------------------------------------------------------- shell
 
-NAV = [("library", "Library", "library/"), ("memos", "Memos", "memos/"), ("docs", "Docs", "docs.html"),
+NAV = [("how", "How it works", "how-it-works.html"), ("library", "Library", "library/"), ("memos", "Memos", "memos/"), ("docs", "Docs", "docs.html"),
        ("research", "Research", "research.html"), ("services", "Work with us", "work-with-us.html")]
 
 

@@ -61,7 +61,7 @@ def home():
     record of every change.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="{ASSETS['mac']['url']}" data-dl-primary data-dl="mac"><span data-dl-label>Download for macOS</span></a>
-      <a class="btn btn-ghost" href="#live">See it running</a>
+      <a class="btn btn-ghost" href="how-it-works.html">See how it works</a>
     </div>
     <p class="hero-note"><b>Free, GPL-2.0-or-later, no account.</b> 62 starter models, an offline manual and your
     own AI provider.</p>

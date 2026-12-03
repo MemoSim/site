@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Docs, research, keys, NetLogo, changelog, work with us, about, 404."""
 from infra import (ASSETS, CONTACT, MODEL_COUNT, REPO, RELEASED, RUNS, SOURCE_SHA, VERSION, band,
-                   card, esc, figure, kv, sec_head, shell, table)
+                   card, diff_block, esc, figure, kv, line_chart, plan_card, sec_head, shell, table)
 
 # ---------------------------------------------------------------- docs
 
@@ -576,6 +576,183 @@ def about():
                  body)
 
 
+
+
+# ---------------------------------------------------------------- how it works
+
+def how_it_works():
+    seg = [ (float(v), r["metrics"]["mean-same-share"]["mean"], r["metrics"]["mean-same-share"]["sd"])
+            for v, r in sorted(RUNS["01-segregation"]["results"].items(), key=lambda kv: float(kv[0])) ]
+    at0, at03, at07 = seg[0][1], seg[3][1], seg[-1][1]
+    rows = "".join(
+        f"<tr data-mf='{v:.1f}' data-share='{m:.2f}'><td>{v:g}</td>"
+        f"<td class='num'>{m:.2f}</td><td class='num'>{sd:.3f}</td></tr>"
+        for v, m, sd in seg)
+    chart = line_chart(seg, 0.5, 1.0, [0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+                       "min-fraction", "same-group neighbours", width=520, height=250)
+
+    log_rows = [
+        ("1", "read the request, restated the mechanism", "plan · awaiting approval"),
+        ("2", "get_model → 1,089 residents, 2 sliders", "0.4 s"),
+        ("3", "write_code → add mean-same-share reporter", "+6 lines"),
+        ("4", "define_experiment → min-fraction 0–0.7, 12 reps", "model pinned"),
+        ("5", "run_experiment → 96 runs, headless", "2 m 11 s"),
+        ("6", "report → table, chart, methods text", "4 files"),
+    ]
+    log = "".join(
+        f'<div class="log-row" data-anim style="animation-delay:{0.06 * i + 0.05:.2f}s">'
+        f'<span class="n">{n}</span><span class="t">{t}</span><span class="d">{d}</span></div>'
+        for i, (n, t, d) in enumerate(log_rows))
+
+    panels = [
+        ("Ask", "You type the question the way you would say it out loud.", [
+            "No syntax, no widgets, no code — a sentence and the mechanism behind it.",
+            "The assistant asks back when something is ambiguous: how many agents, what rule, measured how?",
+            "Or you start from one of 62 library models, each with its assumptions already written down.",
+        ]),
+        ("Plan", "Before anything is written, it restates the request as a plan.", [
+            "Agents, rules, what will be measured, what will be assumed, what will change.",
+            "Writing tools refuse to run while this gate is open, and say why.",
+            "Approve &amp; build opens the gate. <em>Change something</em> sends a correction and it re-plans.",
+        ]),
+        ("Build", "One work log per turn: every call, duration and diff.", [
+            "Six actions in this turn, each timed, each inspectable, failures included.",
+            "The change is one read-only reporter. The move rule was not touched.",
+            "What it writes is ordinary NetLogo code you can edit by hand afterwards.",
+        ]),
+        ("Run", "Define the experiment, and the model is pinned.", [
+            "min-fraction from 0 to 0.7, 12 repetitions, 150 ticks, 96 runs in total.",
+            "Code and world edits are refused until the run finishes or you unlock it.",
+            "It refuses to run an experiment on a model that changed since you approved it.",
+        ]),
+        ("Check", "The table is the artefact. The chart is a convenience.", [
+            f"{at0:.0%} of neighbours already share a resident's group at a threshold of zero.",
+            f"{at03:.0%} at 0.3, {at07:.0%} at 0.7 — and the standard deviation stays under two points.",
+            "Every figure on this site traces back to a CSV like this one.",
+        ]),
+        ("Again", "The purpose of a model is the next question.", [
+            "Change one assumption, re-run the same sweep, compare the two tables.",
+            "Every version is restorable, so the earlier model is never lost.",
+            "The panel on the right loads the actual .nlogox file, so you can drag a slider and run it.",
+        ]),
+    ]
+    step_parts = []
+    for i, (name, title, bullets) in enumerate(panels):
+        items = "".join("<li>" + b + "</li>" for b in bullets)
+        cls = " is-active" if i == 0 else ""
+        aria = "false" if i == 0 else "true"
+        step_parts.append(
+            '<div class="tstep%s" data-panel="%d" aria-hidden="%s">'
+            '<span class="label">Step %d — %s</span><h2>%s</h2><ul>%s</ul></div>'
+            % (cls, i + 1, aria, i + 1, esc(name), esc(title), items))
+    step_html = "".join(step_parts)
+
+    rail_items = "".join(
+        f'<li data-rail="{i + 1}" class="{"is-now" if i == 0 else ""}"><button type="button">'
+        f'<span class="n">0{i + 1}</span><span class="t">{esc(p[0])}</span></button></li>'
+        for i, p in enumerate(panels))
+
+    scenes = f"""
+<div class="scene is-active" data-scene="1" aria-hidden="false">
+  <div class="msg msg-user" data-anim>Does a preference for a third of your neighbours turn a mixed
+  neighbourhood into two?</div>
+  <div class="msg msg-ai" data-anim style="animation-delay:.35s"><span class="who">assistant</span>
+  I can model that with residents on a 33×33 grid who move when fewer than 30% of their occupied neighbours
+  share their group. Before I build it, here is the plan.</div>
+  <p class="scene-note" style="margin-top:auto">This is the first message of the session Memo 01 came from.</p>
+</div>
+
+<div class="scene" data-scene="2" aria-hidden="true">
+  <div data-anim>{plan_card()}</div>
+  <p class="scene-note">Nothing is written yet. The gate is closed until you approve.</p>
+</div>
+
+<div class="scene" data-scene="3" aria-hidden="true">
+  <div class="log">{log}</div>
+  <div data-anim style="animation-delay:.5s">{diff_block()}</div>
+</div>
+
+<div class="scene" data-scene="4" aria-hidden="true">
+  <div class="exp" data-anim>
+    <div class="row"><span>min-fraction</span><b>0 → 0.7, step 0.1</b></div>
+    <div class="row"><span>repetitions</span><b>12 per value</b></div>
+    <div class="row"><span>time limit</span><b>150 ticks</b></div>
+    <div class="row"><span>recorded</span><b>mean-same-share</b></div>
+    <div class="row"><span>status</span><b>model pinned · running headless</b></div>
+  </div>
+  <div class="bar-track"><div class="bar-fill" data-bar></div></div>
+  <p class="scene-note" data-run-label>0 of 96 runs</p>
+  <p class="scene-note" style="margin-top:auto">Edits are refused while this runs. The model cannot drift
+  from the one you approved.</p>
+</div>
+
+<div class="scene" data-scene="5" aria-hidden="true">
+  <div class="results">
+    <div class="tablewrap"><table>
+      <thead><tr><th>threshold</th><th class="num">same-group</th><th class="num">s.d.</th></tr></thead>
+      <tbody>{rows}</tbody>
+    </table></div>
+    <div class="chart-wrap" data-chart-wrap>{chart}</div>
+  </div>
+  <p class="scene-note">Means of 12 runs per threshold. The full 96-row table ships with Memo 01.</p>
+</div>
+
+<div class="scene" data-scene="6" aria-hidden="true">
+  <div class="slider-demo" data-anim>
+    <div class="val"><span>same-neighbour preference</span><output data-slider-out>30%</output></div>
+    <input type="range" min="0" max="70" step="5" value="30" data-slider>
+    <div class="compare-mini">
+      <div class="cm-row"><span>no preference · 0</span><i style="width:57%"></i><b>57%</b></div>
+      <div class="cm-row is-now"><span data-cm-label>at 0.3</span><i data-cm-bar style="width:64%"></i><b data-cm-val>64%</b></div>
+    </div>
+    <p class="read" data-slider-read>measured mean same-group share</p>
+  </div>
+  <div class="cta-row">
+    <button class="btn btn-primary" type="button" data-load-nlw>Load the model here (1.2 MB)</button>
+    <a class="btn btn-ghost" href="memos/01-segregation.html">Read Memo 01</a>
+  </div>
+  <div data-nlw-holder style="margin-top:.4rem"></div>
+  <p class="scene-note">The number moves because it was measured, not animated: each threshold in the table
+  from step 5 is the mean of 12 runs.</p>
+</div>"""
+
+    body = f"""
+<section class="tour"><div class="wrap" data-tour>
+  <div class="tour-head">
+    <span class="eyebrow">How it works</span>
+    <h1>From a question to a finished model, in six steps</h1>
+    <p class="lede">This is one real session, not a diagram: the question, the plan, the build, the run, the
+    check, and the change that follows. Every number below comes from a published run you can download.</p>
+    <ol class="rail" aria-label="The six steps">{rail_items}</ol>
+  </div>
+
+  <div class="tour-body">
+    <div class="tour-copy">
+      {step_html}
+      <div class="tour-nav">
+        <button class="btn btn-ghost btn-sm" type="button" data-prev hidden>Back</button>
+        <button class="btn btn-primary btn-sm" type="button" data-next>Write the question</button>
+        <span class="count" data-counter>Step 1 of 6</span>
+      </div>
+    </div>
+    <div class="screen">
+      <div class="screen-bar"><span class="dot"></span>memosim — residential-segregation.nlogox
+        <span class="badge">session</span></div>
+      <div class="screen-body">{scenes}</div>
+    </div>
+  </div>
+
+  <p class="note mt3" style="max-width:70ch">The model in step six is the file Memo 01 ran, served from this
+  site. NetLogo Web runs it in your browser; the sweeps themselves need the desktop edition, which is why the
+  table in step 5 was produced headless and published as a CSV.</p>
+</div></section>
+<script src="assets/tour.js" defer></script>
+"""
+    return shell("how-it-works.html", "How MemoSim works — from question to finished model",
+                 "A six-step walkthrough of one real MemoSim session: the question, the plan you approve, the build, the pinned run, the results table, and the next question.",
+                 body, active="how")
+
+
 # ---------------------------------------------------------------- try
 
 def try_page(models):
@@ -611,16 +788,11 @@ def try_page(models):
     desktop-only. <a href="../library/">Back to the library →</a></p>
   </div>
 </section>
-<script>
-  var pick = document.getElementById('model-pick'), frame = document.getElementById('nlw');
-  function load() {{ frame.src = '../nlw/index.html?url=/library/files/' + pick.value + '.nlogox'; }}
-  pick.addEventListener('change', load);
-  var wanted = new URLSearchParams(location.search).get('model');
-  if (wanted) {{ pick.value = wanted; load(); }}
-</script>"""
+"""
     return shell("try/index.html", "Run a model in your browser — MemoSim",
                  "NetLogo Web 2.15.3 running MemoSim library models in the page: pick a model, press Setup, then Go.",
-                 body, depth=1, active="library")
+                 body, depth=1, active="try",
+                 extra_body='<script src="../assets/try.js" defer></script>')
 
 
 # ---------------------------------------------------------------- 404
