@@ -1,0 +1,184 @@
+{
+ "memo": "03-rumor-debunk",
+ "model": "rumor-and-misinformation-diffusion",
+ "experiment": "debunk-rate-sweep",
+ "swept": "debunk-rate",
+ "fixed": {
+  "population": 300,
+  "spread-rate": 0.2,
+  "skepticism-resist": 0.5
+ },
+ "reps": 20,
+ "time_limit": 400,
+ "engine": "MemoSim 1.1.4 headless (NetLogo 7.1.0-alpha1)",
+ "results": {
+  "0.0": {
+   "value": 0.0,
+   "runs": 20,
+   "steps_mean": 382.9,
+   "metrics": {
+    "pct-believe": {
+     "mean": 94.7167,
+     "sd": 4.5853,
+     "min": 80.0,
+     "max": 99.3333,
+     "n": 20
+    },
+    "pct-debunked": {
+     "mean": 0.6667,
+     "sd": 0.0,
+     "min": 0.6667,
+     "max": 0.6667,
+     "n": 20
+    },
+    "pct-unaware": {
+     "mean": 4.6167,
+     "sd": 4.5853,
+     "min": 0.0,
+     "max": 19.3333,
+     "n": 20
+    }
+   }
+  },
+  "0.02": {
+   "value": 0.02,
+   "runs": 20,
+   "steps_mean": 400,
+   "metrics": {
+    "pct-believe": {
+     "mean": 65.2167,
+     "sd": 14.5798,
+     "min": 34.3333,
+     "max": 89.6667,
+     "n": 20
+    },
+    "pct-debunked": {
+     "mean": 29.95,
+     "sd": 13.6948,
+     "min": 0.6667,
+     "max": 53.6667,
+     "n": 20
+    },
+    "pct-unaware": {
+     "mean": 4.8333,
+     "sd": 4.3621,
+     "min": 0.3333,
+     "max": 18.3333,
+     "n": 20
+    }
+   }
+  },
+  "0.05": {
+   "value": 0.05,
+   "runs": 20,
+   "steps_mean": 400,
+   "metrics": {
+    "pct-believe": {
+     "mean": 24.0,
+     "sd": 16.9519,
+     "min": 1.0,
+     "max": 63.3333,
+     "n": 20
+    },
+    "pct-debunked": {
+     "mean": 72.9667,
+     "sd": 16.518,
+     "min": 35.0,
+     "max": 96.6667,
+     "n": 20
+    },
+    "pct-unaware": {
+     "mean": 3.0333,
+     "sd": 1.5235,
+     "min": 1.3333,
+     "max": 5.6667,
+     "n": 20
+    }
+   }
+  },
+  "0.1": {
+   "value": 0.1,
+   "runs": 20,
+   "steps_mean": 400,
+   "metrics": {
+    "pct-believe": {
+     "mean": 5.3667,
+     "sd": 21.2853,
+     "min": 0.0,
+     "max": 98.0,
+     "n": 20
+    },
+    "pct-debunked": {
+     "mean": 89.0667,
+     "sd": 20.5777,
+     "min": 0.6667,
+     "max": 98.6667,
+     "n": 20
+    },
+    "pct-unaware": {
+     "mean": 5.5667,
+     "sd": 3.7787,
+     "min": 0.6667,
+     "max": 14.6667,
+     "n": 20
+    }
+   }
+  },
+  "0.2": {
+   "value": 0.2,
+   "runs": 20,
+   "steps_mean": 400,
+   "metrics": {
+    "pct-believe": {
+     "mean": 0.0667,
+     "sd": 0.2906,
+     "min": 0.0,
+     "max": 1.3333,
+     "n": 20
+    },
+    "pct-debunked": {
+     "mean": 93.2167,
+     "sd": 6.2337,
+     "min": 75.3333,
+     "max": 99.0,
+     "n": 20
+    },
+    "pct-unaware": {
+     "mean": 6.7167,
+     "sd": 6.2807,
+     "min": 1.0,
+     "max": 24.6667,
+     "n": 20
+    }
+   }
+  },
+  "0.4": {
+   "value": 0.4,
+   "runs": 20,
+   "steps_mean": 400,
+   "metrics": {
+    "pct-believe": {
+     "mean": 0.9833,
+     "sd": 3.0541,
+     "min": 0.0,
+     "max": 12.3333,
+     "n": 20
+    },
+    "pct-debunked": {
+     "mean": 89.0667,
+     "sd": 7.0708,
+     "min": 77.6667,
+     "max": 99.3333,
+     "n": 20
+    },
+    "pct-unaware": {
+     "mean": 9.95,
+     "sd": 6.6702,
+     "min": 0.6667,
+     "max": 22.3333,
+     "n": 20
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "memo": "01-segregation",
+ "model": "residential-segregation",
+ "experiment": "segregation-threshold-sweep",
+ "swept": "min-fraction",
+ "fixed": {
+  "move-prob": 1.0
+ },
+ "reps": 12,
+ "time_limit": 150,
+ "engine": "MemoSim 1.1.4 headless (NetLogo 7.1.0-alpha1)",
+ "results": {
+  "0.0": {
+   "value": 0.0,
+   "runs": 12,
+   "steps_mean": 150,
+   "metrics": {
+    "mean-same-share": {
+     "mean": 0.5683,
+     "sd": 0.0083,
+     "min": 0.5468,
+     "max": 0.5813,
+     "n": 12
+    }
+   }
+  },
+  "0.1": {
+   "value": 0.1,
+   "runs": 12,
+   "steps_mean": 150,
+   "metrics": {
+    "mean-same-share": {
+     "mean": 0.5841,
+     "sd": 0.014,
+     "min": 0.5645,
+     "max": 0.6069,
+     "n": 12
+    }
+   }
+  },
+  "0.2": {
+   "value": 0.2,
+   "runs": 12,
+   "steps_mean": 150,
+   "metrics": {
+    "mean-same-share": {
+     "mean": 0.589,
+     "sd": 0.01,
+     "min": 0.5778,
+     "max": 0.61,
+     "n": 12
+    }
+   }
+  },
+  "0.3": {
+   "value": 0.3,
+   "runs": 12,
+   "steps_mean": 150,
+   "metrics": {
+    "mean-same-share": {
+     "mean": 0.6368,
+     "sd": 0.01,
+     "min": 0.6202,
+     "max": 0.6533,
+     "n": 12
+    }
+   }
+  },
+  "0.4": {
+   "value": 0.4,
+   "runs": 12,
+   "steps_mean": 150,
+   "metrics": {
+    "mean-same-share": {
+     "mean": 0.6781,
+     "sd": 0.011,
+     "min": 0.6594,
+     "max": 0.6969,
+     "n": 12
+    }
+   }
+  },
+  "0.5": {
+   "value": 0.5,
+   "runs": 12,
+   "steps_mean": 150,
+   "metrics": {
+    "mean-same-share": {
+     "mean": 0.7322,
+     "sd": 0.0172,
+     "min": 0.6959,
+     "max": 0.766,
+     "n": 12
+    }
+   }
+  },
+  "0.6": {
+   "value": 0.6,
+   "runs": 12,
+   "steps_mean": 150,
+   "metrics": {
+    "mean-same-share": {
+     "mean": 0.8276,
+     "sd": 0.0129,
+     "min": 0.8055,
+     "max": 0.8528,
+     "n": 12
+    }
+   }
+  },
+  "0.7": {
+   "value": 0.7,
+   "runs": 12,
+   "steps_mean": 150,
+   "metrics": {
+    "mean-same-share": {
+     "mean": 0.9043,
+     "sd": 0.0138,
+     "min": 0.8736,
+     "max": 0.9267,
+     "n": 12
+    }
+   }
+  }
+ }
+}

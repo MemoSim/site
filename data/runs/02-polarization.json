@@ -1,0 +1,267 @@
+{
+ "memo": "02-polarization",
+ "model": "opinion-polarization",
+ "experiment": "noise-sweep",
+ "swept": "noise",
+ "fixed": {
+  "confidence": 0.3,
+  "influence": 0.5
+ },
+ "reps": 20,
+ "time_limit": 300,
+ "engine": "MemoSim 1.1.4 headless (NetLogo 7.1.0-alpha1)",
+ "results": {
+  "0.0": {
+   "value": 0.0,
+   "runs": 20,
+   "steps_mean": 300,
+   "metrics": {
+    "polarization": {
+     "mean": 0.0591,
+     "sd": 0.0464,
+     "min": 0.0057,
+     "max": 0.1658,
+     "n": 20
+    },
+    "spread": {
+     "mean": 0.9664,
+     "sd": 0.0325,
+     "min": 0.8427,
+     "max": 0.9927,
+     "n": 20
+    },
+    "mean-opinion": {
+     "mean": 0.5053,
+     "sd": 0.0372,
+     "min": 0.4375,
+     "max": 0.5829,
+     "n": 20
+    },
+    "cluster-count": {
+     "mean": 8.85,
+     "sd": 0.477,
+     "min": 8.0,
+     "max": 10.0,
+     "n": 20
+    },
+    "share-with-neighbour": {
+     "mean": 0.3725,
+     "sd": 0.0798,
+     "min": 0.1667,
+     "max": 0.55,
+     "n": 20
+    }
+   }
+  },
+  "0.02": {
+   "value": 0.02,
+   "runs": 20,
+   "steps_mean": 300,
+   "metrics": {
+    "polarization": {
+     "mean": 0.0606,
+     "sd": 0.045,
+     "min": 0.0029,
+     "max": 0.1563,
+     "n": 20
+    },
+    "spread": {
+     "mean": 0.9651,
+     "sd": 0.0299,
+     "min": 0.8945,
+     "max": 0.9963,
+     "n": 20
+    },
+    "mean-opinion": {
+     "mean": 0.5071,
+     "sd": 0.0371,
+     "min": 0.4564,
+     "max": 0.5781,
+     "n": 20
+    },
+    "cluster-count": {
+     "mean": 8.8,
+     "sd": 0.6,
+     "min": 7.0,
+     "max": 10.0,
+     "n": 20
+    },
+    "share-with-neighbour": {
+     "mean": 0.3892,
+     "sd": 0.0992,
+     "min": 0.1833,
+     "max": 0.6333,
+     "n": 20
+    }
+   }
+  },
+  "0.05": {
+   "value": 0.05,
+   "runs": 20,
+   "steps_mean": 300,
+   "metrics": {
+    "polarization": {
+     "mean": 0.0683,
+     "sd": 0.0462,
+     "min": 0.0094,
+     "max": 0.1966,
+     "n": 20
+    },
+    "spread": {
+     "mean": 0.9649,
+     "sd": 0.0263,
+     "min": 0.9141,
+     "max": 0.9954,
+     "n": 20
+    },
+    "mean-opinion": {
+     "mean": 0.4903,
+     "sd": 0.0401,
+     "min": 0.4376,
+     "max": 0.5983,
+     "n": 20
+    },
+    "cluster-count": {
+     "mean": 8.9,
+     "sd": 0.6245,
+     "min": 8.0,
+     "max": 10.0,
+     "n": 20
+    },
+    "share-with-neighbour": {
+     "mean": 0.3975,
+     "sd": 0.0971,
+     "min": 0.25,
+     "max": 0.65,
+     "n": 20
+    }
+   }
+  },
+  "0.1": {
+   "value": 0.1,
+   "runs": 20,
+   "steps_mean": 300,
+   "metrics": {
+    "polarization": {
+     "mean": 0.0665,
+     "sd": 0.0365,
+     "min": 0.0122,
+     "max": 0.1406,
+     "n": 20
+    },
+    "spread": {
+     "mean": 0.974,
+     "sd": 0.0156,
+     "min": 0.9382,
+     "max": 1.0,
+     "n": 20
+    },
+    "mean-opinion": {
+     "mean": 0.5088,
+     "sd": 0.0369,
+     "min": 0.4297,
+     "max": 0.5565,
+     "n": 20
+    },
+    "cluster-count": {
+     "mean": 8.95,
+     "sd": 0.3841,
+     "min": 8.0,
+     "max": 10.0,
+     "n": 20
+    },
+    "share-with-neighbour": {
+     "mean": 0.3808,
+     "sd": 0.0849,
+     "min": 0.2,
+     "max": 0.5,
+     "n": 20
+    }
+   }
+  },
+  "0.2": {
+   "value": 0.2,
+   "runs": 20,
+   "steps_mean": 300,
+   "metrics": {
+    "polarization": {
+     "mean": 0.0837,
+     "sd": 0.0648,
+     "min": 0.0014,
+     "max": 0.2386,
+     "n": 20
+    },
+    "spread": {
+     "mean": 0.9743,
+     "sd": 0.0327,
+     "min": 0.8793,
+     "max": 1.0,
+     "n": 20
+    },
+    "mean-opinion": {
+     "mean": 0.4826,
+     "sd": 0.05,
+     "min": 0.3807,
+     "max": 0.5624,
+     "n": 20
+    },
+    "cluster-count": {
+     "mean": 9.05,
+     "sd": 0.4975,
+     "min": 8.0,
+     "max": 10.0,
+     "n": 20
+    },
+    "share-with-neighbour": {
+     "mean": 0.3808,
+     "sd": 0.0568,
+     "min": 0.2333,
+     "max": 0.45,
+     "n": 20
+    }
+   }
+  },
+  "0.4": {
+   "value": 0.4,
+   "runs": 20,
+   "steps_mean": 300,
+   "metrics": {
+    "polarization": {
+     "mean": 0.0954,
+     "sd": 0.0491,
+     "min": 0.0103,
+     "max": 0.1861,
+     "n": 20
+    },
+    "spread": {
+     "mean": 0.9756,
+     "sd": 0.0331,
+     "min": 0.8993,
+     "max": 1.0,
+     "n": 20
+    },
+    "mean-opinion": {
+     "mean": 0.5115,
+     "sd": 0.0524,
+     "min": 0.4069,
+     "max": 0.5893,
+     "n": 20
+    },
+    "cluster-count": {
+     "mean": 8.9,
+     "sd": 0.4359,
+     "min": 8.0,
+     "max": 10.0,
+     "n": 20
+    },
+    "share-with-neighbour": {
+     "mean": 0.4092,
+     "sd": 0.0875,
+     "min": 0.25,
+     "max": 0.6167,
+     "n": 20
+    }
+   }
+  }
+ }
+}
